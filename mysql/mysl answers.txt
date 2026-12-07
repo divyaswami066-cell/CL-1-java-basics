@@ -572,3 +572,291 @@ mysql> SELECT * FROM products WHERE price BETWEEN 500 AND 5000;
 5 rows in set (0.00 sec)
 
 mysql>
+
+mysql>
+mysql> -- =====================================
+mysql> -- TASK 9: HOSPITAL PATIENT SEARCH
+mysql> -- =====================================
+mysql>
+mysql> USE hospital_db;
+Database changed
+mysql>
+mysql> -- 1. Patients above 50 years
+mysql> SELECT * FROM patients WHERE age > 50;
++------------+--------------+------+--------+--------------+-------------+----------------+
+| patient_id | patient_name | age  | gender | disease      | doctor_name | admission_date |
++------------+--------------+------+--------+--------------+-------------+----------------+
+|          4 | Lakshmi      |   55 | Female | Hypertension | Dr. Meena   | 2026-01-12     |
+|          7 | Kiran        |   60 | Male   | Arthritis    | Dr. Ravi    | 2026-01-20     |
++------------+--------------+------+--------+--------------+-------------+----------------+
+2 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 2. All female patients
+mysql> SELECT * FROM patients WHERE gender = 'Female';
++------------+--------------+------+--------+--------------+-------------+----------------+
+| patient_id | patient_name | age  | gender | disease      | doctor_name | admission_date |
++------------+--------------+------+--------+--------------+-------------+----------------+
+|          2 | Sita         |   32 | Female | Diabetes     | Dr. Priya   | 2026-01-08     |
+|          4 | Lakshmi      |   55 | Female | Hypertension | Dr. Meena   | 2026-01-12     |
+|          6 | Anu          |   25 | Female | Anemia       | Dr. Priya   | 2026-01-18     |
+|          8 | Divya        |   30 | Female | Flu          | Dr. Meena   | 2026-01-22     |
+|         10 | Sneha        |   35 | Female | Allergy      | Dr. Priya   | 2026-01-28     |
++------------+--------------+------+--------+--------------+-------------+----------------+
+5 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 3. Patients suffering from Diabetes
+mysql> SELECT * FROM patients WHERE disease = 'Diabetes';
++------------+--------------+------+--------+----------+-------------+----------------+
+| patient_id | patient_name | age  | gender | disease  | doctor_name | admission_date |
++------------+--------------+------+--------+----------+-------------+----------------+
+|          2 | Sita         |   32 | Female | Diabetes | Dr. Priya   | 2026-01-08     |
++------------+--------------+------+--------+----------+-------------+----------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 4. Patients admitted between two dates
+mysql> SELECT * FROM patients
+    -> WHERE admission_date BETWEEN '2023-01-01' AND '2025-12-31';
+Empty set (0.00 sec)
+
+mysql>
+mysql> -- 5. Doctors whose names start with Dr. S
+mysql> SELECT * FROM patients
+    -> WHERE doctor_name LIKE 'Dr. S%';
+Empty set (0.00 sec)
+
+mysql>
+mysql>
+mysql> -- =====================================
+mysql> -- TASK 10: LIBRARY BOOK SEARCH
+mysql> -- =====================================
+mysql>
+mysql> USE library_db;
+Database changed
+mysql>
+mysql> -- 1. Books costing less than Rs. 500
+mysql> SELECT * FROM books WHERE price < 500;
++---------+-----------------+--------+-------------+--------+------------------+
+| book_id | book_name       | author | category    | price  | available_copies |
++---------+-----------------+--------+-------------+--------+------------------+
+|       1 | Java Basics     | James  | Programming | 450.00 |               10 |
+|       3 | SQL Made Easy   | David  | Programming | 400.00 |               12 |
+|       4 | English Grammar | Mary   | Education   | 250.00 |               15 |
+|       5 | Maths Guide     | Robert | Education   | 300.00 |               10 |
+|       6 | Science World   | Peter  | Science     | 350.00 |                7 |
+|       8 | History Book    | Smith  | History     | 280.00 |                6 |
+|      10 | Computer Basics | Mark   | Education   | 320.00 |               11 |
++---------+-----------------+--------+-------------+--------+------------------+
+7 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 2. Books with more than 5 available copies
+mysql> SELECT * FROM books WHERE available_copies > 5;
++---------+-----------------+--------+-------------+--------+------------------+
+| book_id | book_name       | author | category    | price  | available_copies |
++---------+-----------------+--------+-------------+--------+------------------+
+|       1 | Java Basics     | James  | Programming | 450.00 |               10 |
+|       2 | Python Guide    | John   | Programming | 550.00 |                8 |
+|       3 | SQL Made Easy   | David  | Programming | 400.00 |               12 |
+|       4 | English Grammar | Mary   | Education   | 250.00 |               15 |
+|       5 | Maths Guide     | Robert | Education   | 300.00 |               10 |
+|       6 | Science World   | Peter  | Science     | 350.00 |                7 |
+|       7 | C Programming   | Dennis | Programming | 500.00 |                9 |
+|       8 | History Book    | Smith  | History     | 280.00 |                6 |
+|      10 | Computer Basics | Mark   | Education   | 320.00 |               11 |
++---------+-----------------+--------+-------------+--------+------------------+
+9 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 3. Science or Programming books
+mysql> SELECT * FROM books
+    -> WHERE category IN ('Science', 'Programming');
++---------+---------------+--------+-------------+--------+------------------+
+| book_id | book_name     | author | category    | price  | available_copies |
++---------+---------------+--------+-------------+--------+------------------+
+|       1 | Java Basics   | James  | Programming | 450.00 |               10 |
+|       2 | Python Guide  | John   | Programming | 550.00 |                8 |
+|       3 | SQL Made Easy | David  | Programming | 400.00 |               12 |
+|       6 | Science World | Peter  | Science     | 350.00 |                7 |
+|       7 | C Programming | Dennis | Programming | 500.00 |                9 |
+|       9 | Web Design    | Alan   | Programming | 600.00 |                5 |
++---------+---------------+--------+-------------+--------+------------------+
+6 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 4. Books written by a particular author
+mysql> SELECT * FROM books WHERE author = 'James';
++---------+-------------+--------+-------------+--------+------------------+
+| book_id | book_name   | author | category    | price  | available_copies |
++---------+-------------+--------+-------------+--------+------------------+
+|       1 | Java Basics | James  | Programming | 450.00 |               10 |
++---------+-------------+--------+-------------+--------+------------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 5. Books whose names contain Java
+mysql> SELECT * FROM books WHERE book_name LIKE '%Java%';
++---------+-------------+--------+-------------+--------+------------------+
+| book_id | book_name   | author | category    | price  | available_copies |
++---------+-------------+--------+-------------+--------+------------------+
+|       1 | Java Basics | James  | Programming | 450.00 |               10 |
++---------+-------------+--------+-------------+--------+------------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql>
+mysql> -- =====================================
+mysql> -- TASK 11: EMPLOYEE SALARY SORTING
+mysql> -- =====================================
+mysql>
+mysql> USE company_db;
+Database changed
+mysql>
+mysql> -- 1. Employees in ascending salary order
+mysql> SELECT * FROM employees ORDER BY salary ASC;
++-------------+---------------+-----------------+------------+----------+--------------+
+| employee_id | employee_name | designation     | department | salary   | joining_date |
++-------------+---------------+-----------------+------------+----------+--------------+
+|           8 | Sneha         | HR Executive    | HR         | 35000.00 | 2023-05-22   |
+|          10 | Meera         | Sales Executive | Sales      | 36000.00 | 2022-12-01   |
+|           4 | Priya         | Tester          | IT         | 38000.00 | 2023-07-01   |
+|           6 | Anjali        | Accountant      | Finance    | 40000.00 | 2020-11-05   |
+|           5 | Kumar         | Designer        | Marketing  | 42000.00 | 2022-09-12   |
+|           2 | Neha          | Developer       | IT         | 45000.00 | 2023-03-10   |
+|           7 | Rahul         | Developer       | IT         | 48000.00 | 2024-02-18   |
+|           3 | Raj           | Analyst         | Finance    | 50000.00 | 2021-06-20   |
+|           1 | Amit          | Manager         | HR         | 65000.00 | 2022-01-15   |
+|           9 | Vikram        | Team Lead       | IT         | 70000.00 | 2019-08-14   |
++-------------+---------------+-----------------+------------+----------+--------------+
+10 rows in set (0.01 sec)
+
+mysql>
+mysql> -- 2. Employees in descending salary order
+mysql> SELECT * FROM employees ORDER BY salary DESC;
++-------------+---------------+-----------------+------------+----------+--------------+
+| employee_id | employee_name | designation     | department | salary   | joining_date |
++-------------+---------------+-----------------+------------+----------+--------------+
+|           9 | Vikram        | Team Lead       | IT         | 70000.00 | 2019-08-14   |
+|           1 | Amit          | Manager         | HR         | 65000.00 | 2022-01-15   |
+|           3 | Raj           | Analyst         | Finance    | 50000.00 | 2021-06-20   |
+|           7 | Rahul         | Developer       | IT         | 48000.00 | 2024-02-18   |
+|           2 | Neha          | Developer       | IT         | 45000.00 | 2023-03-10   |
+|           5 | Kumar         | Designer        | Marketing  | 42000.00 | 2022-09-12   |
+|           6 | Anjali        | Accountant      | Finance    | 40000.00 | 2020-11-05   |
+|           4 | Priya         | Tester          | IT         | 38000.00 | 2023-07-01   |
+|          10 | Meera         | Sales Executive | Sales      | 36000.00 | 2022-12-01   |
+|           8 | Sneha         | HR Executive    | HR         | 35000.00 | 2023-05-22   |
++-------------+---------------+-----------------+------------+----------+--------------+
+10 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 3. Top 5 highest-paid employees
+mysql> SELECT * FROM employees ORDER BY salary DESC LIMIT 5;
++-------------+---------------+-------------+------------+----------+--------------+
+| employee_id | employee_name | designation | department | salary   | joining_date |
++-------------+---------------+-------------+------------+----------+--------------+
+|           9 | Vikram        | Team Lead   | IT         | 70000.00 | 2019-08-14   |
+|           1 | Amit          | Manager     | HR         | 65000.00 | 2022-01-15   |
+|           3 | Raj           | Analyst     | Finance    | 50000.00 | 2021-06-20   |
+|           7 | Rahul         | Developer   | IT         | 48000.00 | 2024-02-18   |
+|           2 | Neha          | Developer   | IT         | 45000.00 | 2023-03-10   |
++-------------+---------------+-------------+------------+----------+--------------+
+5 rows in set (0.01 sec)
+
+mysql>
+mysql> -- 4. Employees alphabetically by name
+mysql> SELECT * FROM employees ORDER BY employee_name ASC;
++-------------+---------------+-----------------+------------+----------+--------------+
+| employee_id | employee_name | designation     | department | salary   | joining_date |
++-------------+---------------+-----------------+------------+----------+--------------+
+|           1 | Amit          | Manager         | HR         | 65000.00 | 2022-01-15   |
+|           6 | Anjali        | Accountant      | Finance    | 40000.00 | 2020-11-05   |
+|           5 | Kumar         | Designer        | Marketing  | 42000.00 | 2022-09-12   |
+|          10 | Meera         | Sales Executive | Sales      | 36000.00 | 2022-12-01   |
+|           2 | Neha          | Developer       | IT         | 45000.00 | 2023-03-10   |
+|           4 | Priya         | Tester          | IT         | 38000.00 | 2023-07-01   |
+|           7 | Rahul         | Developer       | IT         | 48000.00 | 2024-02-18   |
+|           3 | Raj           | Analyst         | Finance    | 50000.00 | 2021-06-20   |
+|           8 | Sneha         | HR Executive    | HR         | 35000.00 | 2023-05-22   |
+|           9 | Vikram        | Team Lead       | IT         | 70000.00 | 2019-08-14   |
++-------------+---------------+-----------------+------------+----------+--------------+
+10 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 5. Newest joining date first
+mysql> SELECT * FROM employees ORDER BY joining_date DESC;
++-------------+---------------+-----------------+------------+----------+--------------+
+| employee_id | employee_name | designation     | department | salary   | joining_date |
++-------------+---------------+-----------------+------------+----------+--------------+
+|           7 | Rahul         | Developer       | IT         | 48000.00 | 2024-02-18   |
+|           4 | Priya         | Tester          | IT         | 38000.00 | 2023-07-01   |
+|           8 | Sneha         | HR Executive    | HR         | 35000.00 | 2023-05-22   |
+|           2 | Neha          | Developer       | IT         | 45000.00 | 2023-03-10   |
+|          10 | Meera         | Sales Executive | Sales      | 36000.00 | 2022-12-01   |
+|           5 | Kumar         | Designer        | Marketing  | 42000.00 | 2022-09-12   |
+|           1 | Amit          | Manager         | HR         | 65000.00 | 2022-01-15   |
+|           3 | Raj           | Analyst         | Finance    | 50000.00 | 2021-06-20   |
+|           6 | Anjali        | Accountant      | Finance    | 40000.00 | 2020-11-05   |
+|           9 | Vikram        | Team Lead       | IT         | 70000.00 | 2019-08-14   |
++-------------+---------------+-----------------+------------+----------+--------------+
+10 rows in set (0.00 sec)
+
+mysql>
+mysql>
+mysql> -- =====================================
+mysql> -- TASK 12: PRODUCT PRICE MANAGEMENT
+mysql> -- =====================================
+mysql>
+mysql> USE inventory_db;
+Database changed
+mysql>
+mysql> -- 1. Increase all product prices by 10%
+mysql> UPDATE products
+    -> SET price = price * 1.10;
+Query OK, 10 rows affected (0.01 sec)
+Rows matched: 10  Changed: 10  Warnings: 0
+
+mysql>
+mysql> -- 2. Update quantity of a particular product
+mysql> UPDATE products
+    -> SET quantity = 20
+    -> WHERE product_name = 'Laptop';
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql>
+mysql> -- 3. Change category of a product
+mysql> UPDATE products
+    -> SET category = 'Electronics'
+    -> WHERE product_name = 'Mouse';
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql>
+mysql> -- 4. Delete products whose quantity is zero
+mysql> DELETE FROM products
+    -> WHERE quantity = 0;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql>
+mysql> -- 5. Display products sorted by price
+mysql> SELECT * FROM products ORDER BY price ASC;
++------------+--------------+-------------+----------+----------+-----------------+
+| product_id | product_name | category    | price    | quantity | supplier        |
++------------+--------------+-------------+----------+----------+-----------------+
+|          7 | Pen          | Stationery  |    16.50 |      200 | Paper Mart      |
+|          6 | Notebook     | Stationery  |    66.00 |      100 | Paper Mart      |
+|          2 | Mouse        | Electronics |   550.00 |       50 | Tech World      |
+|         10 | USB Drive    | Storage     |   770.00 |       40 | Memory World    |
+|          3 | Keyboard     | Accessories |  1320.00 |       30 | Tech World      |
+|          8 | Headphones   | Accessories |  1980.00 |       25 | Sound Store     |
+|          9 | Webcam       | Electronics |  2750.00 |       12 | Digital Hub     |
+|          5 | Printer      | Electronics |  9350.00 |        8 | Print Solutions |
+|          4 | Monitor      | Electronics | 13200.00 |       15 | Screen House    |
+|          1 | Laptop       | Electronics | 60500.00 |       20 | Dell Suppliers  |
++------------+--------------+-------------+----------+----------+-----------------+
+10 rows in set (0.00 sec)
+
+mysql>
