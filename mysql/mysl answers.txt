@@ -337,3 +337,238 @@ mysql> SELECT patient_name, disease FROM patients;
 10 rows in set (0.00 sec)
 
 mysql>
+
+mysql>
+mysql> -- TASK 5: LIBRARY DATABASE
+mysql> CREATE DATABASE IF NOT EXISTS library_db;
+Query OK, 1 row affected, 1 warning (0.09 sec)
+
+mysql> USE library_db;
+Database changed
+mysql>
+mysql> DROP TABLE IF EXISTS books;
+Query OK, 0 rows affected (0.17 sec)
+
+mysql>
+mysql> CREATE TABLE books (
+    ->     book_id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     book_name VARCHAR(150),
+    ->     author VARCHAR(100),
+    ->     category VARCHAR(50),
+    ->     price DECIMAL(10,2),
+    ->     available_copies INT
+    -> );
+Query OK, 0 rows affected (0.24 sec)
+
+mysql>
+mysql> INSERT INTO books (book_name, author, category, price, available_copies) VALUES
+    -> ('Java Basics', 'James', 'Programming', 450, 10),
+    -> ('Python Guide', 'John', 'Programming', 550, 8),
+    -> ('SQL Made Easy', 'David', 'Programming', 400, 12),
+    -> ('English Grammar', 'Mary', 'Education', 250, 15),
+    -> ('Maths Guide', 'Robert', 'Education', 300, 10),
+    -> ('Science World', 'Peter', 'Science', 350, 7),
+    -> ('C Programming', 'Dennis', 'Programming', 500, 9),
+    -> ('History Book', 'Smith', 'History', 280, 6),
+    -> ('Web Design', 'Alan', 'Programming', 600, 5),
+    -> ('Computer Basics', 'Mark', 'Education', 320, 11);
+Query OK, 10 rows affected (0.04 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> SELECT * FROM books;
++---------+-----------------+--------+-------------+--------+------------------+
+| book_id | book_name       | author | category    | price  | available_copies |
++---------+-----------------+--------+-------------+--------+------------------+
+|       1 | Java Basics     | James  | Programming | 450.00 |               10 |
+|       2 | Python Guide    | John   | Programming | 550.00 |                8 |
+|       3 | SQL Made Easy   | David  | Programming | 400.00 |               12 |
+|       4 | English Grammar | Mary   | Education   | 250.00 |               15 |
+|       5 | Maths Guide     | Robert | Education   | 300.00 |               10 |
+|       6 | Science World   | Peter  | Science     | 350.00 |                7 |
+|       7 | C Programming   | Dennis | Programming | 500.00 |                9 |
+|       8 | History Book    | Smith  | History     | 280.00 |                6 |
+|       9 | Web Design      | Alan   | Programming | 600.00 |                5 |
+|      10 | Computer Basics | Mark   | Education   | 320.00 |               11 |
++---------+-----------------+--------+-------------+--------+------------------+
+10 rows in set (0.04 sec)
+
+mysql> SELECT * FROM books WHERE category = 'Programming';
++---------+---------------+--------+-------------+--------+------------------+
+| book_id | book_name     | author | category    | price  | available_copies |
++---------+---------------+--------+-------------+--------+------------------+
+|       1 | Java Basics   | James  | Programming | 450.00 |               10 |
+|       2 | Python Guide  | John   | Programming | 550.00 |                8 |
+|       3 | SQL Made Easy | David  | Programming | 400.00 |               12 |
+|       7 | C Programming | Dennis | Programming | 500.00 |                9 |
+|       9 | Web Design    | Alan   | Programming | 600.00 |                5 |
++---------+---------------+--------+-------------+--------+------------------+
+5 rows in set (0.01 sec)
+
+mysql>
+mysql>
+mysql> -- TASK 6: STUDENT QUERIES
+mysql> USE student_db;
+Database changed
+mysql>
+mysql> SELECT * FROM students WHERE marks > 80;
++----+-------+------+------------------+-------+
+| id | name  | age  | course           | marks |
++----+-------+------+------------------+-------+
+|  1 | Divya |   20 | Data Science     |    90 |
+|  2 | Rahul |   21 | Computer Science |    85 |
+|  3 | Priya |   20 | Java             |    88 |
+|  5 | Sneha |   21 | Data Science     |    95 |
++----+-------+------+------------------+-------+
+4 rows in set (0.01 sec)
+
+mysql> SELECT * FROM students WHERE age BETWEEN 18 AND 22;
++----+-------+------+------------------+-------+
+| id | name  | age  | course           | marks |
++----+-------+------+------------------+-------+
+|  1 | Divya |   20 | Data Science     |    90 |
+|  2 | Rahul |   21 | Computer Science |    85 |
+|  3 | Priya |   20 | Java             |    88 |
+|  4 | Arun  |   22 | Python           |    78 |
+|  5 | Sneha |   21 | Data Science     |    95 |
++----+-------+------+------------------+-------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT * FROM students WHERE department = 'CSE';
+ERROR 1054 (42S22): Unknown column 'department' in 'where clause'
+mysql> SELECT * FROM students WHERE marks BETWEEN 60 AND 90;
++----+-------+------+------------------+-------+
+| id | name  | age  | course           | marks |
++----+-------+------+------------------+-------+
+|  1 | Divya |   20 | Data Science     |    90 |
+|  2 | Rahul |   21 | Computer Science |    85 |
+|  3 | Priya |   20 | Java             |    88 |
+|  4 | Arun  |   22 | Python           |    78 |
++----+-------+------+------------------+-------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT * FROM students WHERE student_name LIKE 'A%';
+ERROR 1054 (42S22): Unknown column 'student_name' in 'where clause'
+mysql>
+mysql>
+mysql> -- TASK 7: EMPLOYEE QUERIES
+mysql> USE company_db;
+Database changed
+mysql>
+mysql> SELECT * FROM employees WHERE salary > 40000;
++-------------+---------------+-------------+------------+----------+--------------+
+| employee_id | employee_name | designation | department | salary   | joining_date |
++-------------+---------------+-------------+------------+----------+--------------+
+|           1 | Amit          | Manager     | HR         | 65000.00 | 2022-01-15   |
+|           2 | Neha          | Developer   | IT         | 45000.00 | 2023-03-10   |
+|           3 | Raj           | Analyst     | Finance    | 50000.00 | 2021-06-20   |
+|           5 | Kumar         | Designer    | Marketing  | 42000.00 | 2022-09-12   |
+|           7 | Rahul         | Developer   | IT         | 48000.00 | 2024-02-18   |
+|           9 | Vikram        | Team Lead   | IT         | 70000.00 | 2019-08-14   |
++-------------+---------------+-------------+------------+----------+--------------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT * FROM employees WHERE department = 'IT';
++-------------+---------------+-------------+------------+----------+--------------+
+| employee_id | employee_name | designation | department | salary   | joining_date |
++-------------+---------------+-------------+------------+----------+--------------+
+|           2 | Neha          | Developer   | IT         | 45000.00 | 2023-03-10   |
+|           4 | Priya         | Tester      | IT         | 38000.00 | 2023-07-01   |
+|           7 | Rahul         | Developer   | IT         | 48000.00 | 2024-02-18   |
+|           9 | Vikram        | Team Lead   | IT         | 70000.00 | 2019-08-14   |
++-------------+---------------+-------------+------------+----------+--------------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT * FROM employees WHERE salary BETWEEN 30000 AND 60000;
++-------------+---------------+-----------------+------------+----------+--------------+
+| employee_id | employee_name | designation     | department | salary   | joining_date |
++-------------+---------------+-----------------+------------+----------+--------------+
+|           2 | Neha          | Developer       | IT         | 45000.00 | 2023-03-10   |
+|           3 | Raj           | Analyst         | Finance    | 50000.00 | 2021-06-20   |
+|           4 | Priya         | Tester          | IT         | 38000.00 | 2023-07-01   |
+|           5 | Kumar         | Designer        | Marketing  | 42000.00 | 2022-09-12   |
+|           6 | Anjali        | Accountant      | Finance    | 40000.00 | 2020-11-05   |
+|           7 | Rahul         | Developer       | IT         | 48000.00 | 2024-02-18   |
+|           8 | Sneha         | HR Executive    | HR         | 35000.00 | 2023-05-22   |
+|          10 | Meera         | Sales Executive | Sales      | 36000.00 | 2022-12-01   |
++-------------+---------------+-----------------+------------+----------+--------------+
+8 rows in set (0.00 sec)
+
+mysql> SELECT * FROM employees WHERE department IN ('HR', 'Finance');
++-------------+---------------+--------------+------------+----------+--------------+
+| employee_id | employee_name | designation  | department | salary   | joining_date |
++-------------+---------------+--------------+------------+----------+--------------+
+|           1 | Amit          | Manager      | HR         | 65000.00 | 2022-01-15   |
+|           3 | Raj           | Analyst      | Finance    | 50000.00 | 2021-06-20   |
+|           6 | Anjali        | Accountant   | Finance    | 40000.00 | 2020-11-05   |
+|           8 | Sneha         | HR Executive | HR         | 35000.00 | 2023-05-22   |
++-------------+---------------+--------------+------------+----------+--------------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT * FROM employees WHERE joining_date > '2024-01-01';
++-------------+---------------+-------------+------------+----------+--------------+
+| employee_id | employee_name | designation | department | salary   | joining_date |
++-------------+---------------+-------------+------------+----------+--------------+
+|           7 | Rahul         | Developer   | IT         | 48000.00 | 2024-02-18   |
++-------------+---------------+-------------+------------+----------+--------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql>
+mysql> -- TASK 8: PRODUCT QUERIES
+mysql> USE inventory_db;
+Database changed
+mysql>
+mysql> SELECT * FROM products WHERE price > 1000;
++------------+--------------+-------------+----------+----------+-----------------+
+| product_id | product_name | category    | price    | quantity | supplier        |
++------------+--------------+-------------+----------+----------+-----------------+
+|          1 | Laptop       | Electronics | 55000.00 |       10 | Dell Suppliers  |
+|          3 | Keyboard     | Accessories |  1200.00 |       30 | Tech World      |
+|          4 | Monitor      | Electronics | 12000.00 |       15 | Screen House    |
+|          5 | Printer      | Electronics |  8500.00 |        8 | Print Solutions |
+|          8 | Headphones   | Accessories |  1800.00 |       25 | Sound Store     |
+|          9 | Webcam       | Electronics |  2500.00 |       12 | Digital Hub     |
++------------+--------------+-------------+----------+----------+-----------------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT * FROM products WHERE quantity < 10;
++------------+--------------+-------------+---------+----------+-----------------+
+| product_id | product_name | category    | price   | quantity | supplier        |
++------------+--------------+-------------+---------+----------+-----------------+
+|          5 | Printer      | Electronics | 8500.00 |        8 | Print Solutions |
++------------+--------------+-------------+---------+----------+-----------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT * FROM products WHERE category IN ('Electronics', 'Furniture');
++------------+--------------+-------------+----------+----------+-----------------+
+| product_id | product_name | category    | price    | quantity | supplier        |
++------------+--------------+-------------+----------+----------+-----------------+
+|          1 | Laptop       | Electronics | 55000.00 |       10 | Dell Suppliers  |
+|          4 | Monitor      | Electronics | 12000.00 |       15 | Screen House    |
+|          5 | Printer      | Electronics |  8500.00 |        8 | Print Solutions |
+|          9 | Webcam       | Electronics |  2500.00 |       12 | Digital Hub     |
++------------+--------------+-------------+----------+----------+-----------------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT * FROM products WHERE product_name LIKE '%Phone%';
++------------+--------------+-------------+---------+----------+-------------+
+| product_id | product_name | category    | price   | quantity | supplier    |
++------------+--------------+-------------+---------+----------+-------------+
+|          8 | Headphones   | Accessories | 1800.00 |       25 | Sound Store |
++------------+--------------+-------------+---------+----------+-------------+
+1 row in set (0.02 sec)
+
+mysql> SELECT * FROM products WHERE price BETWEEN 500 AND 5000;
++------------+--------------+-------------+---------+----------+--------------+
+| product_id | product_name | category    | price   | quantity | supplier     |
++------------+--------------+-------------+---------+----------+--------------+
+|          2 | Mouse        | Accessories |  500.00 |       50 | Tech World   |
+|          3 | Keyboard     | Accessories | 1200.00 |       30 | Tech World   |
+|          8 | Headphones   | Accessories | 1800.00 |       25 | Sound Store  |
+|          9 | Webcam       | Electronics | 2500.00 |       12 | Digital Hub  |
+|         10 | USB Drive    | Storage     |  700.00 |       40 | Memory World |
++------------+--------------+-------------+---------+----------+--------------+
+5 rows in set (0.00 sec)
+
+mysql>
