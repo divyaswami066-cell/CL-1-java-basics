@@ -860,3 +860,1879 @@ mysql> SELECT * FROM products ORDER BY price ASC;
 10 rows in set (0.00 sec)
 
 mysql>
+
+mysql>
+mysql> -- ==========================================
+mysql> -- TASK 13: STUDENT RECORD MODIFICATION
+mysql> -- ==========================================
+mysql>
+mysql> USE student_db;
+Database changed
+mysql>
+mysql> -- Ensure department column exists
+mysql> ALTER TABLE students
+    -> ADD COLUMN IF NOT EXISTS department VARCHAR(50) DEFAULT 'CSE';
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'IF NOT EXISTS department VARCHAR(50) DEFAULT 'CSE'' at line 2
+mysql>
+mysql> -- 1. Update marks using student ID
+mysql> UPDATE students SET marks = 95 WHERE student_id = 1;
+ERROR 1054 (42S22): Unknown column 'student_id' in 'where clause'
+mysql>
+mysql> -- 2. Change a student's department
+mysql> UPDATE students SET department = 'IT' WHERE student_id = 2;
+ERROR 1054 (42S22): Unknown column 'student_id' in 'where clause'
+mysql>
+mysql> -- 3. Delete a student using student ID
+mysql> DELETE FROM students WHERE student_id = 10;
+ERROR 1054 (42S22): Unknown column 'student_id' in 'where clause'
+mysql>
+mysql> -- 4. Add 5 bonus marks to all students
+mysql> UPDATE students SET marks = marks + 5;
+Query OK, 5 rows affected (0.01 sec)
+Rows matched: 5  Changed: 5  Warnings: 0
+
+mysql>
+mysql> -- 5. Display students by marks, highest first
+mysql> SELECT * FROM students ORDER BY marks DESC;
++----+-------+------+------------------+-------+
+| id | name  | age  | course           | marks |
++----+-------+------+------------------+-------+
+|  5 | Sneha |   21 | Data Science     |   105 |
+|  1 | Divya |   20 | Data Science     |   100 |
+|  3 | Priya |   20 | Java             |    98 |
+|  2 | Rahul |   21 | Computer Science |    95 |
+|  4 | Arun  |   22 | Python           |    88 |
++----+-------+------+------------------+-------+
+5 rows in set (0.00 sec)
+
+mysql>
+mysql>
+mysql> -- ==========================================
+mysql> -- TASK 14: PATIENT RECORD MANAGEMENT
+mysql> -- ==========================================
+mysql>
+mysql> USE hospital_db;
+Database changed
+mysql>
+mysql> -- 1. Update a patient's doctor name
+mysql> UPDATE patients
+    -> SET doctor_name = 'Dr. Sharma'
+    -> WHERE patient_id = 1;
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 1  Changed: 0  Warnings: 0
+
+mysql>
+mysql> -- 2. Change a patient's disease
+mysql> UPDATE patients
+    -> SET disease = 'Diabetes'
+    -> WHERE patient_id = 2;
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 1  Changed: 0  Warnings: 0
+
+mysql>
+mysql> -- 3. Delete a discharged patient's record
+mysql> DELETE FROM patients WHERE patient_id = 10;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql>
+mysql> -- 4. Update admission date
+mysql> UPDATE patients
+    -> SET admission_date = '2025-01-15'
+    -> WHERE patient_id = 3;
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 1  Changed: 0  Warnings: 0
+
+mysql>
+mysql> -- 5. Display patients sorted by admission date
+mysql> SELECT * FROM patients ORDER BY admission_date ASC;
++------------+--------------+------+--------+--------------+-------------+----------------+
+| patient_id | patient_name | age  | gender | disease      | doctor_name | admission_date |
++------------+--------------+------+--------+--------------+-------------+----------------+
+|          3 | Arjun        |   28 | Male   | Asthma       | Dr. Ravi    | 2025-01-15     |
+|          1 | Ramesh       |   45 | Male   | Fever        | Dr. Sharma  | 2026-01-05     |
+|          2 | Sita         |   32 | Female | Diabetes     | Dr. Priya   | 2026-01-08     |
+|          4 | Lakshmi      |   55 | Female | Hypertension | Dr. Meena   | 2026-01-12     |
+|          5 | Mohan        |   40 | Male   | Migraine     | Dr. Kumar   | 2026-01-15     |
+|          6 | Anu          |   25 | Female | Anemia       | Dr. Priya   | 2026-01-18     |
+|          7 | Kiran        |   60 | Male   | Arthritis    | Dr. Ravi    | 2026-01-20     |
+|          8 | Divya        |   30 | Female | Flu          | Dr. Meena   | 2026-01-22     |
+|          9 | Vijay        |   50 | Male   | Gastritis    | Dr. Kumar   | 2026-01-25     |
++------------+--------------+------+--------+--------------+-------------+----------------+
+9 rows in set (0.00 sec)
+
+mysql>
+mysql>
+mysql> -- ==========================================
+mysql> -- TASK 15: LIBRARY BOOK MAINTENANCE
+mysql> -- ==========================================
+mysql>
+mysql> USE library_db;
+Database changed
+mysql>
+mysql> -- 1. Increase all book prices by 5%
+mysql> UPDATE books SET price = price * 1.05;
+Query OK, 9 rows affected, 4 warnings (0.01 sec)
+Rows matched: 9  Changed: 9  Warnings: 4
+
+mysql>
+mysql> -- 2. Add 10 copies to a book's stock
+mysql> UPDATE books
+    -> SET available_copies = available_copies + 10
+    -> WHERE book_id = 1;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql>
+mysql> -- 3. Change a book's category
+mysql> UPDATE books
+    -> SET category = 'Science'
+    -> WHERE book_id = 2;
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 1  Changed: 0  Warnings: 0
+
+mysql>
+mysql> -- 4. Delete a book using its ID
+mysql> DELETE FROM books WHERE book_id = 10;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql>
+mysql> -- 5. Display the 3 most expensive books
+mysql> SELECT * FROM books ORDER BY price DESC LIMIT 3;
++---------+---------------+--------+-------------+--------+------------------+
+| book_id | book_name     | author | category    | price  | available_copies |
++---------+---------------+--------+-------------+--------+------------------+
+|       9 | Web Design    | Alan   | Programming | 661.50 |                5 |
+|       2 | Python Guide  | John   | Science     | 606.38 |                8 |
+|       7 | C Programming | Dennis | Programming | 551.25 |                9 |
++---------+---------------+--------+-------------+--------+------------------+
+3 rows in set (0.00 sec)
+
+mysql>
+mysql>
+mysql> -- ==========================================
+mysql> -- TASK 16: STUDENT PERFORMANCE ANALYSIS
+mysql> -- ==========================================
+mysql>
+mysql> USE student_db;
+Database changed
+mysql>
+mysql> -- 1. Total number of students
+mysql> SELECT COUNT(*) AS total_students FROM students;
++----------------+
+| total_students |
++----------------+
+|              5 |
++----------------+
+1 row in set (0.01 sec)
+
+mysql>
+mysql> -- 2. Average marks
+mysql> SELECT AVG(marks) AS average_marks FROM students;
++---------------+
+| average_marks |
++---------------+
+|       97.2000 |
++---------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 3. Highest marks
+mysql> SELECT MAX(marks) AS highest_marks FROM students;
++---------------+
+| highest_marks |
++---------------+
+|           105 |
++---------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 4. Lowest marks
+mysql> SELECT MIN(marks) AS lowest_marks FROM students;
++--------------+
+| lowest_marks |
++--------------+
+|           88 |
++--------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 5. Total marks
+mysql> SELECT SUM(marks) AS total_marks FROM students;
++-------------+
+| total_marks |
++-------------+
+|         486 |
++-------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 6. Count students department-wise
+mysql> SELECT department, COUNT(*) AS total_students
+    -> FROM students
+    -> GROUP BY department;
+ERROR 1054 (42S22): Unknown column 'department' in 'field list'
+mysql>
+mysql> -- 7. Average marks department-wise
+mysql> SELECT department, AVG(marks) AS average_marks
+    -> FROM students
+    -> GROUP BY department;
+ERROR 1054 (42S22): Unknown column 'department' in 'field list'
+mysql> ^C
+mysql>
+mysql> USE student_db;
+Database changed
+mysql>
+mysql> ALTER TABLE students
+    -> ADD COLUMN department VARCHAR(50) DEFAULT 'CSE';
+Query OK, 0 rows affected (0.09 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> -- 6. Count students department-wise
+mysql> SELECT department, COUNT(*) AS total_students
+    -> FROM students
+    -> GROUP BY department;
++------------+----------------+
+| department | total_students |
++------------+----------------+
+| CSE        |              5 |
++------------+----------------+
+1 row in set (0.01 sec)
+
+mysql>
+mysql> -- 7. Average marks department-wise
+mysql> SELECT department, AVG(marks) AS average_marks
+    -> FROM students
+    -> GROUP BY department;
++------------+---------------+
+| department | average_marks |
++------------+---------------+
+| CSE        |       97.2000 |
++------------+---------------+
+1 row in set (0.00 sec)
+
+mysql>
+
+
+
+
+mysql>
+mysql> -- =========================================================
+mysql> -- TASK 17: EMPLOYEE SALARY ANALYSIS
+mysql> -- =========================================================
+mysql>
+mysql> USE company_db;
+Database changed
+mysql>
+mysql> -- 1. Total salary paid
+mysql> SELECT SUM(salary) AS total_salary FROM employees;
++--------------+
+| total_salary |
++--------------+
+|    469000.00 |
++--------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 2. Average salary
+mysql> SELECT AVG(salary) AS average_salary FROM employees;
++----------------+
+| average_salary |
++----------------+
+|   46900.000000 |
++----------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 3. Highest salary
+mysql> SELECT MAX(salary) AS highest_salary FROM employees;
++----------------+
+| highest_salary |
++----------------+
+|       70000.00 |
++----------------+
+1 row in set (0.01 sec)
+
+mysql>
+mysql> -- 4. Lowest salary
+mysql> SELECT MIN(salary) AS lowest_salary FROM employees;
++---------------+
+| lowest_salary |
++---------------+
+|      35000.00 |
++---------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 5. Employee count by department
+mysql> SELECT department, COUNT(*) AS total_employees
+    -> FROM employees GROUP BY department;
++------------+-----------------+
+| department | total_employees |
++------------+-----------------+
+| HR         |               2 |
+| IT         |               4 |
+| Finance    |               2 |
+| Marketing  |               1 |
+| Sales      |               1 |
++------------+-----------------+
+5 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 6. Average salary by department
+mysql> SELECT department, AVG(salary) AS average_salary
+    -> FROM employees GROUP BY department;
++------------+----------------+
+| department | average_salary |
++------------+----------------+
+| HR         |   50000.000000 |
+| IT         |   50250.000000 |
+| Finance    |   45000.000000 |
+| Marketing  |   42000.000000 |
+| Sales      |   36000.000000 |
++------------+----------------+
+5 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 7. Departments with average salary above 40000
+mysql> SELECT department, AVG(salary) AS average_salary
+    -> FROM employees
+    -> GROUP BY department
+    -> HAVING AVG(salary) > 40000;
++------------+----------------+
+| department | average_salary |
++------------+----------------+
+| HR         |   50000.000000 |
+| IT         |   50250.000000 |
+| Finance    |   45000.000000 |
+| Marketing  |   42000.000000 |
++------------+----------------+
+4 rows in set (0.01 sec)
+
+mysql>
+mysql>
+mysql> -- =========================================================
+mysql> -- TASK 18: PRODUCT STOCK ANALYSIS
+mysql> -- =========================================================
+mysql>
+mysql> USE inventory_db;
+Database changed
+mysql>
+mysql> -- 1. Total products
+mysql> SELECT COUNT(*) AS total_products FROM products;
++----------------+
+| total_products |
++----------------+
+|             10 |
++----------------+
+1 row in set (0.02 sec)
+
+mysql>
+mysql> -- 2. Total stock quantity
+mysql> SELECT SUM(quantity) AS total_stock FROM products;
++-------------+
+| total_stock |
++-------------+
+|         500 |
++-------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 3. Highest-priced product
+mysql> SELECT * FROM products
+    -> WHERE price = (SELECT MAX(price) FROM products);
++------------+--------------+-------------+----------+----------+----------------+
+| product_id | product_name | category    | price    | quantity | supplier       |
++------------+--------------+-------------+----------+----------+----------------+
+|          1 | Laptop       | Electronics | 60500.00 |       20 | Dell Suppliers |
++------------+--------------+-------------+----------+----------+----------------+
+1 row in set (0.01 sec)
+
+mysql>
+mysql> -- 4. Lowest-priced product
+mysql> SELECT * FROM products
+    -> WHERE price = (SELECT MIN(price) FROM products);
++------------+--------------+------------+-------+----------+------------+
+| product_id | product_name | category   | price | quantity | supplier   |
++------------+--------------+------------+-------+----------+------------+
+|          7 | Pen          | Stationery | 16.50 |      200 | Paper Mart |
++------------+--------------+------------+-------+----------+------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 5. Average product price
+mysql> SELECT AVG(price) AS average_price FROM products;
++---------------+
+| average_price |
++---------------+
+|   9050.250000 |
++---------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 6. Total stock by category
+mysql> SELECT category, SUM(quantity) AS total_stock
+    -> FROM products GROUP BY category;
++-------------+-------------+
+| category    | total_stock |
++-------------+-------------+
+| Electronics |         105 |
+| Accessories |          55 |
+| Stationery  |         300 |
+| Storage     |          40 |
++-------------+-------------+
+4 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 7. Categories containing more than 3 products
+mysql> SELECT category, COUNT(*) AS total_products
+    -> FROM products
+    -> GROUP BY category
+    -> HAVING COUNT(*) > 3;
++-------------+----------------+
+| category    | total_products |
++-------------+----------------+
+| Electronics |              5 |
++-------------+----------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql>
+mysql> -- =========================================================
+mysql> -- TASK 19: HOSPITAL STATISTICS
+mysql> -- =========================================================
+mysql>
+mysql> USE hospital_db;
+Database changed
+mysql>
+mysql> -- 1. Total patients
+mysql> SELECT COUNT(*) AS total_patients FROM patients;
++----------------+
+| total_patients |
++----------------+
+|              9 |
++----------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 2. Average patient age
+mysql> SELECT AVG(age) AS average_age FROM patients;
++-------------+
+| average_age |
++-------------+
+|     40.5556 |
++-------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 3. Oldest patient
+mysql> SELECT * FROM patients
+    -> WHERE age = (SELECT MAX(age) FROM patients);
++------------+--------------+------+--------+-----------+-------------+----------------+
+| patient_id | patient_name | age  | gender | disease   | doctor_name | admission_date |
++------------+--------------+------+--------+-----------+-------------+----------------+
+|          7 | Kiran        |   60 | Male   | Arthritis | Dr. Ravi    | 2026-01-20     |
++------------+--------------+------+--------+-----------+-------------+----------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 4. Youngest patient
+mysql> SELECT * FROM patients
+    -> WHERE age = (SELECT MIN(age) FROM patients);
++------------+--------------+------+--------+---------+-------------+----------------+
+| patient_id | patient_name | age  | gender | disease | doctor_name | admission_date |
++------------+--------------+------+--------+---------+-------------+----------------+
+|          6 | Anu          |   25 | Female | Anemia  | Dr. Priya   | 2026-01-18     |
++------------+--------------+------+--------+---------+-------------+----------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 5. Patient count by disease
+mysql> SELECT disease, COUNT(*) AS total_patients
+    -> FROM patients GROUP BY disease;
++--------------+----------------+
+| disease      | total_patients |
++--------------+----------------+
+| Fever        |              1 |
+| Diabetes     |              1 |
+| Asthma       |              1 |
+| Hypertension |              1 |
+| Migraine     |              1 |
+| Anemia       |              1 |
+| Arthritis    |              1 |
+| Flu          |              1 |
+| Gastritis    |              1 |
++--------------+----------------+
+9 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 6. Patient count by doctor
+mysql> SELECT doctor_name, COUNT(*) AS total_patients
+    -> FROM patients GROUP BY doctor_name;
++-------------+----------------+
+| doctor_name | total_patients |
++-------------+----------------+
+| Dr. Sharma  |              1 |
+| Dr. Priya   |              2 |
+| Dr. Ravi    |              2 |
+| Dr. Meena   |              2 |
+| Dr. Kumar   |              2 |
++-------------+----------------+
+5 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 7. Doctors treating more than 2 patients
+mysql> SELECT doctor_name, COUNT(*) AS total_patients
+    -> FROM patients
+    -> GROUP BY doctor_name
+    -> HAVING COUNT(*) > 2;
+Empty set (0.00 sec)
+
+mysql>
+mysql>
+mysql> -- =========================================================
+mysql> -- TASK 20: LIBRARY STATISTICS
+mysql> -- =========================================================
+mysql>
+mysql> USE library_db;
+Database changed
+mysql>
+mysql> -- 1. Total books
+mysql> SELECT COUNT(*) AS total_books FROM books;
++-------------+
+| total_books |
++-------------+
+|           9 |
++-------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 2. Average book price
+mysql> SELECT AVG(price) AS average_price FROM books;
++---------------+
+| average_price |
++---------------+
+|    450.802222 |
++---------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 3. Most expensive book
+mysql> SELECT * FROM books
+    -> WHERE price = (SELECT MAX(price) FROM books);
++---------+------------+--------+-------------+--------+------------------+
+| book_id | book_name  | author | category    | price  | available_copies |
++---------+------------+--------+-------------+--------+------------------+
+|       9 | Web Design | Alan   | Programming | 661.50 |                5 |
++---------+------------+--------+-------------+--------+------------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 4. Cheapest book
+mysql> SELECT * FROM books
+    -> WHERE price = (SELECT MIN(price) FROM books);
++---------+-----------------+--------+-----------+--------+------------------+
+| book_id | book_name       | author | category  | price  | available_copies |
++---------+-----------------+--------+-----------+--------+------------------+
+|       4 | English Grammar | Mary   | Education | 275.63 |               15 |
++---------+-----------------+--------+-----------+--------+------------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 5. Total available copies
+mysql> SELECT SUM(available_copies) AS total_copies FROM books;
++--------------+
+| total_copies |
++--------------+
+|          102 |
++--------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 6. Book count by category
+mysql> SELECT category, COUNT(*) AS total_books
+    -> FROM books GROUP BY category;
++-------------+-------------+
+| category    | total_books |
++-------------+-------------+
+| Programming |           4 |
+| Science     |           2 |
+| Education   |           2 |
+| History     |           1 |
++-------------+-------------+
+4 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 7. Categories having more than 2 books
+mysql> SELECT category, COUNT(*) AS total_books
+    -> FROM books
+    -> GROUP BY category
+    -> HAVING COUNT(*) > 2;
++-------------+-------------+
+| category    | total_books |
++-------------+-------------+
+| Programming |           4 |
++-------------+-------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql>
+mysql> -- =========================================================
+mysql> -- TASK 21: COLLEGE DEPARTMENT AND STUDENT MANAGEMENT
+mysql> -- =========================================================
+mysql>
+mysql> CREATE DATABASE IF NOT EXISTS college_management_db;
+Query OK, 1 row affected (0.02 sec)
+
+mysql> USE college_management_db;
+Database changed
+mysql>
+mysql> CREATE TABLE IF NOT EXISTS departments (
+    ->     department_id INT PRIMARY KEY,
+    ->     department_name VARCHAR(100)
+    -> );
+Query OK, 0 rows affected (0.05 sec)
+
+mysql>
+mysql> CREATE TABLE IF NOT EXISTS students (
+    ->     student_id INT PRIMARY KEY,
+    ->     student_name VARCHAR(100),
+    ->     department_id INT,
+    ->     FOREIGN KEY (department_id)
+    ->         REFERENCES departments(department_id)
+    ->         ON DELETE SET NULL
+    -> );
+Query OK, 0 rows affected (0.07 sec)
+
+mysql>
+mysql> INSERT IGNORE INTO departments VALUES
+    -> (1, 'CSE'), (2, 'ECE'), (3, 'IT'), (4, 'EEE');
+Query OK, 4 rows affected (0.01 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> INSERT IGNORE INTO students VALUES
+    -> (101, 'Divya', 1),
+    -> (102, 'Ravi', 2),
+    -> (103, 'Priya', 1),
+    -> (104, 'Arun', 4),
+    -> (105, 'Sneha', 3),
+    -> (106, 'Kiran', 1),
+    -> (107, 'Anu', 2),
+    -> (108, 'Rahul', NULL);
+Query OK, 8 rows affected (0.01 sec)
+Records: 8  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> -- 1. Students with department names
+mysql> SELECT s.student_name, d.department_name
+    -> FROM students s
+    -> LEFT JOIN departments d
+    -> ON s.department_id = d.department_id;
++--------------+-----------------+
+| student_name | department_name |
++--------------+-----------------+
+| Divya        | CSE             |
+| Ravi         | ECE             |
+| Priya        | CSE             |
+| Arun         | EEE             |
+| Sneha        | IT              |
+| Kiran        | CSE             |
+| Anu          | ECE             |
+| Rahul        | NULL            |
++--------------+-----------------+
+8 rows in set (0.01 sec)
+
+mysql>
+mysql> -- 2. All departments, including those without students
+mysql> SELECT d.department_name, s.student_name
+    -> FROM departments d
+    -> LEFT JOIN students s
+    -> ON d.department_id = s.department_id;
++-----------------+--------------+
+| department_name | student_name |
++-----------------+--------------+
+| CSE             | Divya        |
+| CSE             | Priya        |
+| CSE             | Kiran        |
+| ECE             | Ravi         |
+| ECE             | Anu          |
+| IT              | Sneha        |
+| EEE             | Arun         |
++-----------------+--------------+
+7 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 3. Students belonging to CSE
+mysql> SELECT s.student_name
+    -> FROM students s
+    -> JOIN departments d
+    -> ON s.department_id = d.department_id
+    -> WHERE d.department_name = 'CSE';
++--------------+
+| student_name |
++--------------+
+| Divya        |
+| Priya        |
+| Kiran        |
++--------------+
+3 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 4. Department-wise student counts
+mysql> SELECT d.department_name, COUNT(s.student_id) AS total_students
+    -> FROM departments d
+    -> LEFT JOIN students s
+    -> ON d.department_id = s.department_id
+    -> GROUP BY d.department_id, d.department_name;
++-----------------+----------------+
+| department_name | total_students |
++-----------------+----------------+
+| CSE             |              3 |
+| ECE             |              2 |
+| IT              |              1 |
+| EEE             |              1 |
++-----------------+----------------+
+4 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 5. Students not assigned to a department
+mysql> SELECT * FROM students WHERE department_id IS NULL;
++------------+--------------+---------------+
+| student_id | student_name | department_id |
++------------+--------------+---------------+
+|        108 | Rahul        |          NULL |
++------------+--------------+---------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql>
+mysql> -- =========================================================
+mysql> -- TASK 22: COMPANY DEPARTMENT AND EMPLOYEE MANAGEMENT
+mysql> -- =========================================================
+mysql>
+mysql> CREATE DATABASE IF NOT EXISTS company_department_db;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> USE company_department_db;
+Database changed
+mysql>
+mysql> CREATE TABLE IF NOT EXISTS departments (
+    ->     department_id INT PRIMARY KEY,
+    ->     department_name VARCHAR(100),
+    ->     location VARCHAR(100)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>
+mysql> CREATE TABLE IF NOT EXISTS employees (
+    ->     employee_id INT PRIMARY KEY,
+    ->     employee_name VARCHAR(100),
+    ->     salary DECIMAL(10,2),
+    ->     department_id INT,
+    ->     FOREIGN KEY (department_id)
+    ->         REFERENCES departments(department_id)
+    ->         ON DELETE SET NULL
+    -> );
+Query OK, 0 rows affected (0.04 sec)
+
+mysql>
+mysql> INSERT IGNORE INTO departments VALUES
+    -> (1, 'IT', 'Bengaluru'),
+    -> (2, 'HR', 'Chennai'),
+    -> (3, 'Finance', 'Bengaluru'),
+    -> (4, 'Marketing', 'Hyderabad');
+Query OK, 4 rows affected (0.00 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> INSERT IGNORE INTO employees VALUES
+    -> (101, 'Amit', 55000, 1),
+    -> (102, 'Neha', 45000, 1),
+    -> (103, 'Raj', 50000, 3),
+    -> (104, 'Priya', 38000, 2),
+    -> (105, 'Kumar', 42000, 1),
+    -> (106, 'Anjali', 40000, 3);
+Query OK, 6 rows affected (0.00 sec)
+Records: 6  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> -- 1. Employee names with department names
+mysql> SELECT e.employee_name, d.department_name
+    -> FROM employees e
+    -> LEFT JOIN departments d
+    -> ON e.department_id = d.department_id;
++---------------+-----------------+
+| employee_name | department_name |
++---------------+-----------------+
+| Amit          | IT              |
+| Neha          | IT              |
+| Raj           | Finance         |
+| Priya         | HR              |
+| Kumar         | IT              |
+| Anjali        | Finance         |
++---------------+-----------------+
+6 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 2. Employees working in Bengaluru
+mysql> SELECT e.employee_name, d.location
+    -> FROM employees e
+    -> JOIN departments d
+    -> ON e.department_id = d.department_id
+    -> WHERE d.location = 'Bengaluru';
++---------------+-----------+
+| employee_name | location  |
++---------------+-----------+
+| Amit          | Bengaluru |
+| Neha          | Bengaluru |
+| Kumar         | Bengaluru |
+| Raj           | Bengaluru |
+| Anjali        | Bengaluru |
++---------------+-----------+
+5 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 3. All departments and their employees
+mysql> SELECT d.department_name, e.employee_name
+    -> FROM departments d
+    -> LEFT JOIN employees e
+    -> ON d.department_id = e.department_id;
++-----------------+---------------+
+| department_name | employee_name |
++-----------------+---------------+
+| IT              | Amit          |
+| IT              | Neha          |
+| IT              | Kumar         |
+| HR              | Priya         |
+| Finance         | Raj           |
+| Finance         | Anjali        |
+| Marketing       | NULL          |
++-----------------+---------------+
+7 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 4. Average salary of each department
+mysql> SELECT d.department_name, AVG(e.salary) AS average_salary
+    -> FROM departments d
+    -> LEFT JOIN employees e
+    -> ON d.department_id = e.department_id
+    -> GROUP BY d.department_id, d.department_name;
++-----------------+----------------+
+| department_name | average_salary |
++-----------------+----------------+
+| IT              |   47333.333333 |
+| HR              |   38000.000000 |
+| Finance         |   45000.000000 |
+| Marketing       |           NULL |
++-----------------+----------------+
+4 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 5. Departments without employees
+mysql> SELECT d.*
+    -> FROM departments d
+    -> LEFT JOIN employees e
+    -> ON d.department_id = e.department_id
+    -> WHERE e.employee_id IS NULL;
++---------------+-----------------+-----------+
+| department_id | department_name | location  |
++---------------+-----------------+-----------+
+|             4 | Marketing       | Hyderabad |
++---------------+-----------------+-----------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql>
+mysql> -- =========================================================
+mysql> -- TASK 23: CUSTOMER AND ORDER MANAGEMENT
+mysql> -- =========================================================
+mysql>
+mysql> CREATE DATABASE IF NOT EXISTS customer_order_db;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> USE customer_order_db;
+Database changed
+mysql>
+mysql> CREATE TABLE IF NOT EXISTS customers (
+    ->     customer_id INT PRIMARY KEY,
+    ->     customer_name VARCHAR(100),
+    ->     city VARCHAR(50)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>
+mysql> CREATE TABLE IF NOT EXISTS orders (
+    ->     order_id INT PRIMARY KEY,
+    ->     customer_id INT,
+    ->     order_date DATE,
+    ->     total_amount DECIMAL(10,2),
+    ->     FOREIGN KEY (customer_id)
+    ->         REFERENCES customers(customer_id)
+    ->         ON DELETE CASCADE
+    -> );
+Query OK, 0 rows affected (0.04 sec)
+
+mysql>
+mysql> INSERT IGNORE INTO customers VALUES
+    -> (1, 'Ravi', 'Chittoor'),
+    -> (2, 'Priya', 'Bengaluru'),
+    -> (3, 'Amit', 'Chennai'),
+    -> (4, 'Sneha', 'Hyderabad'),
+    -> (5, 'Kiran', 'Tirupati');
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> INSERT IGNORE INTO orders VALUES
+    -> (101, 1, '2025-01-10', 6000),
+    -> (102, 1, '2025-02-15', 2500),
+    -> (103, 2, '2025-03-05', 7500),
+    -> (104, 3, '2025-04-12', 3000),
+    -> (105, 4, '2025-05-20', 5500);
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> -- 1. Customers with order details
+mysql> SELECT c.customer_name, o.*
+    -> FROM customers c
+    -> JOIN orders o ON c.customer_id = o.customer_id;
++---------------+----------+-------------+------------+--------------+
+| customer_name | order_id | customer_id | order_date | total_amount |
++---------------+----------+-------------+------------+--------------+
+| Ravi          |      101 |           1 | 2025-01-10 |      6000.00 |
+| Ravi          |      102 |           1 | 2025-02-15 |      2500.00 |
+| Priya         |      103 |           2 | 2025-03-05 |      7500.00 |
+| Amit          |      104 |           3 | 2025-04-12 |      3000.00 |
+| Sneha         |      105 |           4 | 2025-05-20 |      5500.00 |
++---------------+----------+-------------+------------+--------------+
+5 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 2. Customers who have placed orders
+mysql> SELECT DISTINCT c.*
+    -> FROM customers c
+    -> JOIN orders o ON c.customer_id = o.customer_id;
++-------------+---------------+-----------+
+| customer_id | customer_name | city      |
++-------------+---------------+-----------+
+|           1 | Ravi          | Chittoor  |
+|           2 | Priya         | Bengaluru |
+|           3 | Amit          | Chennai   |
+|           4 | Sneha         | Hyderabad |
++-------------+---------------+-----------+
+4 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 3. Customers who have never placed orders
+mysql> SELECT c.*
+    -> FROM customers c
+    -> LEFT JOIN orders o ON c.customer_id = o.customer_id
+    -> WHERE o.order_id IS NULL;
++-------------+---------------+----------+
+| customer_id | customer_name | city     |
++-------------+---------------+----------+
+|           5 | Kiran         | Tirupati |
++-------------+---------------+----------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 4. Total order amount for each customer
+mysql> SELECT c.customer_name,
+    ->        COALESCE(SUM(o.total_amount), 0) AS total_purchases
+    -> FROM customers c
+    -> LEFT JOIN orders o ON c.customer_id = o.customer_id
+    -> GROUP BY c.customer_id, c.customer_name;
++---------------+-----------------+
+| customer_name | total_purchases |
++---------------+-----------------+
+| Ravi          |         8500.00 |
+| Priya         |         7500.00 |
+| Amit          |         3000.00 |
+| Sneha         |         5500.00 |
+| Kiran         |            0.00 |
++---------------+-----------------+
+5 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 5. Customers with individual orders above 5000
+mysql> SELECT DISTINCT c.*
+    -> FROM customers c
+    -> JOIN orders o ON c.customer_id = o.customer_id
+    -> WHERE o.total_amount > 5000;
++-------------+---------------+-----------+
+| customer_id | customer_name | city      |
++-------------+---------------+-----------+
+|           1 | Ravi          | Chittoor  |
+|           2 | Priya         | Bengaluru |
+|           4 | Sneha         | Hyderabad |
++-------------+---------------+-----------+
+3 rows in set (0.00 sec)
+
+mysql>
+mysql>
+mysql> -- =========================================================
+mysql> -- TASK 24: ONLINE SHOPPING PRODUCT AND CATEGORY MANAGEMENT
+mysql> -- =========================================================
+mysql>
+mysql> CREATE DATABASE IF NOT EXISTS online_shopping_db;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> USE online_shopping_db;
+Database changed
+mysql>
+mysql> CREATE TABLE IF NOT EXISTS categories (
+    ->     category_id INT PRIMARY KEY,
+    ->     category_name VARCHAR(100)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>
+mysql> CREATE TABLE IF NOT EXISTS products (
+    ->     product_id INT PRIMARY KEY,
+    ->     product_name VARCHAR(100),
+    ->     price DECIMAL(10,2),
+    ->     category_id INT,
+    ->     FOREIGN KEY (category_id)
+    ->         REFERENCES categories(category_id)
+    ->         ON DELETE SET NULL
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>
+mysql> INSERT IGNORE INTO categories VALUES
+    -> (1, 'Electronics'),
+    -> (2, 'Furniture'),
+    -> (3, 'Clothing'),
+    -> (4, 'Books');
+Query OK, 4 rows affected (0.01 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> INSERT IGNORE INTO products VALUES
+    -> (101, 'Laptop', 55000, 1),
+    -> (102, 'Phone', 25000, 1),
+    -> (103, 'Desk', 8000, 2),
+    -> (104, 'Chair', 4000, 2),
+    -> (105, 'Shirt', 900, 3),
+    -> (106, 'SQL Book', 500, 4);
+Query OK, 6 rows affected (0.01 sec)
+Records: 6  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> -- 1. Product names with category names
+mysql> SELECT p.product_name, c.category_name
+    -> FROM products p
+    -> LEFT JOIN categories c ON p.category_id = c.category_id;
++--------------+---------------+
+| product_name | category_name |
++--------------+---------------+
+| Laptop       | Electronics   |
+| Phone        | Electronics   |
+| Desk         | Furniture     |
+| Chair        | Furniture     |
+| Shirt        | Clothing      |
+| SQL Book     | Books         |
++--------------+---------------+
+6 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 2. Products belonging to Electronics
+mysql> SELECT p.*
+    -> FROM products p
+    -> JOIN categories c ON p.category_id = c.category_id
+    -> WHERE c.category_name = 'Electronics';
++------------+--------------+----------+-------------+
+| product_id | product_name | price    | category_id |
++------------+--------------+----------+-------------+
+|        101 | Laptop       | 55000.00 |           1 |
+|        102 | Phone        | 25000.00 |           1 |
++------------+--------------+----------+-------------+
+2 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 3. Categories with product counts
+mysql> SELECT c.category_name, COUNT(p.product_id) AS total_products
+    -> FROM categories c
+    -> LEFT JOIN products p ON c.category_id = p.category_id
+    -> GROUP BY c.category_id, c.category_name;
++---------------+----------------+
+| category_name | total_products |
++---------------+----------------+
+| Electronics   |              2 |
+| Furniture     |              2 |
+| Clothing      |              1 |
+| Books         |              1 |
++---------------+----------------+
+4 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 4. Categories without products
+mysql> SELECT c.*
+    -> FROM categories c
+    -> LEFT JOIN products p ON c.category_id = p.category_id
+    -> WHERE p.product_id IS NULL;
+Empty set (0.00 sec)
+
+mysql>
+mysql> -- 5. Highest-priced product in each category
+mysql> SELECT p.product_name, p.price, c.category_name
+    -> FROM products p
+    -> JOIN categories c ON p.category_id = c.category_id
+    -> WHERE p.price = (
+    ->     SELECT MAX(p2.price)
+    ->     FROM products p2
+    ->     WHERE p2.category_id = p.category_id
+    -> );
++--------------+----------+---------------+
+| product_name | price    | category_name |
++--------------+----------+---------------+
+| Laptop       | 55000.00 | Electronics   |
+| Desk         |  8000.00 | Furniture     |
+| Shirt        |   900.00 | Clothing      |
+| SQL Book     |   500.00 | Books         |
++--------------+----------+---------------+
+4 rows in set (0.00 sec)
+
+mysql>
+mysql>
+mysql> -- =========================================================
+mysql> -- TASK 25: HOSPITAL DOCTOR AND APPOINTMENT MANAGEMENT
+mysql> -- =========================================================
+mysql>
+mysql> CREATE DATABASE IF NOT EXISTS doctor_appointment_db;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> USE doctor_appointment_db;
+Database changed
+mysql>
+mysql> CREATE TABLE IF NOT EXISTS doctors (
+    ->     doctor_id INT PRIMARY KEY,
+    ->     doctor_name VARCHAR(100),
+    ->     specialization VARCHAR(100)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>
+mysql> CREATE TABLE IF NOT EXISTS appointments (
+    ->     appointment_id INT PRIMARY KEY,
+    ->     doctor_id INT,
+    ->     patient_name VARCHAR(100),
+    ->     appointment_date DATE,
+    ->     consultation_fee DECIMAL(10,2),
+    ->     FOREIGN KEY (doctor_id)
+    ->         REFERENCES doctors(doctor_id)
+    ->         ON DELETE CASCADE
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>
+mysql> INSERT IGNORE INTO doctors VALUES
+    -> (1, 'Dr. Sharma', 'Cardiology'),
+    -> (2, 'Dr. Suresh', 'Neurology'),
+    -> (3, 'Dr. Priya', 'Pediatrics'),
+    -> (4, 'Dr. Kumar', 'Orthopedics');
+Query OK, 4 rows affected (0.01 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> INSERT IGNORE INTO appointments VALUES
+    -> (101, 1, 'Ravi', '2025-01-10', 800),
+    -> (102, 1, 'Anu', '2025-01-11', 800),
+    -> (103, 2, 'Priya', '2025-02-01', 1000),
+    -> (104, 2, 'Amit', '2025-02-05', 1000),
+    -> (105, 2, 'Sneha', '2025-02-10', 1000),
+    -> (106, 3, 'Kiran', '2025-03-01', 600);
+Query OK, 6 rows affected (0.01 sec)
+Records: 6  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> -- 1. Doctor names with appointment details
+mysql> SELECT d.doctor_name, a.*
+    -> FROM doctors d
+    -> JOIN appointments a ON d.doctor_id = a.doctor_id;
++-------------+----------------+-----------+--------------+------------------+------------------+
+| doctor_name | appointment_id | doctor_id | patient_name | appointment_date | consultation_fee |
++-------------+----------------+-----------+--------------+------------------+------------------+
+| Dr. Sharma  |            101 |         1 | Ravi         | 2025-01-10       |           800.00 |
+| Dr. Sharma  |            102 |         1 | Anu          | 2025-01-11       |           800.00 |
+| Dr. Suresh  |            103 |         2 | Priya        | 2025-02-01       |          1000.00 |
+| Dr. Suresh  |            104 |         2 | Amit         | 2025-02-05       |          1000.00 |
+| Dr. Suresh  |            105 |         2 | Sneha        | 2025-02-10       |          1000.00 |
+| Dr. Priya   |            106 |         3 | Kiran        | 2025-03-01       |           600.00 |
++-------------+----------------+-----------+--------------+------------------+------------------+
+6 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 2. Appointments for a particular doctor
+mysql> SELECT * FROM appointments WHERE doctor_id = 1;
++----------------+-----------+--------------+------------------+------------------+
+| appointment_id | doctor_id | patient_name | appointment_date | consultation_fee |
++----------------+-----------+--------------+------------------+------------------+
+|            101 |         1 | Ravi         | 2025-01-10       |           800.00 |
+|            102 |         1 | Anu          | 2025-01-11       |           800.00 |
++----------------+-----------+--------------+------------------+------------------+
+2 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 3. Appointment count for each doctor
+mysql> SELECT d.doctor_name, COUNT(a.appointment_id) AS total_appointments
+    -> FROM doctors d
+    -> LEFT JOIN appointments a ON d.doctor_id = a.doctor_id
+    -> GROUP BY d.doctor_id, d.doctor_name;
++-------------+--------------------+
+| doctor_name | total_appointments |
++-------------+--------------------+
+| Dr. Sharma  |                  2 |
+| Dr. Suresh  |                  3 |
+| Dr. Priya   |                  1 |
+| Dr. Kumar   |                  0 |
++-------------+--------------------+
+4 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 4. Total consultation fees for each doctor
+mysql> SELECT d.doctor_name,
+    ->        COALESCE(SUM(a.consultation_fee), 0) AS total_fees
+    -> FROM doctors d
+    -> LEFT JOIN appointments a ON d.doctor_id = a.doctor_id
+    -> GROUP BY d.doctor_id, d.doctor_name;
++-------------+------------+
+| doctor_name | total_fees |
++-------------+------------+
+| Dr. Sharma  |    1600.00 |
+| Dr. Suresh  |    3000.00 |
+| Dr. Priya   |     600.00 |
+| Dr. Kumar   |       0.00 |
++-------------+------------+
+4 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 5. Doctors without appointments
+mysql> SELECT d.*
+    -> FROM doctors d
+    -> LEFT JOIN appointments a ON d.doctor_id = a.doctor_id
+    -> WHERE a.appointment_id IS NULL;
++-----------+-------------+----------------+
+| doctor_id | doctor_name | specialization |
++-----------+-------------+----------------+
+|         4 | Dr. Kumar   | Orthopedics    |
++-----------+-------------+----------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql>
+mysql> -- =========================================================
+mysql> -- TASK 26: EMPLOYEE SALARY COMPARISON
+mysql> -- Uses the original company_db.employees table
+mysql> -- =========================================================
+mysql>
+mysql> USE company_db;
+Database changed
+mysql>
+mysql> -- 1. Employees earning above average salary
+mysql> SELECT * FROM employees
+    -> WHERE salary > (SELECT AVG(salary) FROM employees);
++-------------+---------------+-------------+------------+----------+--------------+
+| employee_id | employee_name | designation | department | salary   | joining_date |
++-------------+---------------+-------------+------------+----------+--------------+
+|           1 | Amit          | Manager     | HR         | 65000.00 | 2022-01-15   |
+|           3 | Raj           | Analyst     | Finance    | 50000.00 | 2021-06-20   |
+|           7 | Rahul         | Developer   | IT         | 48000.00 | 2024-02-18   |
+|           9 | Vikram        | Team Lead   | IT         | 70000.00 | 2019-08-14   |
++-------------+---------------+-------------+------------+----------+--------------+
+4 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 2. Employee(s) receiving the highest salary
+mysql> SELECT * FROM employees
+    -> WHERE salary = (SELECT MAX(salary) FROM employees);
++-------------+---------------+-------------+------------+----------+--------------+
+| employee_id | employee_name | designation | department | salary   | joining_date |
++-------------+---------------+-------------+------------+----------+--------------+
+|           9 | Vikram        | Team Lead   | IT         | 70000.00 | 2019-08-14   |
++-------------+---------------+-------------+------------+----------+--------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 3. Employees earning the second-highest distinct salary
+mysql> SELECT * FROM employees
+    -> WHERE salary = (
+    ->     SELECT MAX(salary) FROM employees
+    ->     WHERE salary < (SELECT MAX(salary) FROM employees)
+    -> );
++-------------+---------------+-------------+------------+----------+--------------+
+| employee_id | employee_name | designation | department | salary   | joining_date |
++-------------+---------------+-------------+------------+----------+--------------+
+|           1 | Amit          | Manager     | HR         | 65000.00 | 2022-01-15   |
++-------------+---------------+-------------+------------+----------+--------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 4. Employees earning the same salary as Neha
+mysql> SELECT * FROM employees
+    -> WHERE salary = (
+    ->     SELECT salary FROM employees
+    ->     WHERE employee_name = 'Neha'
+    ->     LIMIT 1
+    -> );
++-------------+---------------+-------------+------------+----------+--------------+
+| employee_id | employee_name | designation | department | salary   | joining_date |
++-------------+---------------+-------------+------------+----------+--------------+
+|           2 | Neha          | Developer   | IT         | 45000.00 | 2023-03-10   |
++-------------+---------------+-------------+------------+----------+--------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 5. Employees earning above their department's average
+mysql> SELECT e.*
+    -> FROM employees e
+    -> WHERE e.salary > (
+    ->     SELECT AVG(e2.salary)
+    ->     FROM employees e2
+    ->     WHERE e2.department = e.department
+    -> );
++-------------+---------------+-------------+------------+----------+--------------+
+| employee_id | employee_name | designation | department | salary   | joining_date |
++-------------+---------------+-------------+------------+----------+--------------+
+|           1 | Amit          | Manager     | HR         | 65000.00 | 2022-01-15   |
+|           3 | Raj           | Analyst     | Finance    | 50000.00 | 2021-06-20   |
+|           9 | Vikram        | Team Lead   | IT         | 70000.00 | 2019-08-14   |
++-------------+---------------+-------------+------------+----------+--------------+
+3 rows in set (0.00 sec)
+
+mysql>
+mysql>
+mysql> -- =========================================================
+mysql> -- TASK 27: STUDENT RANKING ANALYSIS
+mysql> -- Uses the original student_db.students table
+mysql> -- =========================================================
+mysql>
+mysql> USE student_db;
+Database changed
+mysql>
+mysql> -- 1. Student(s) with highest marks
+mysql> SELECT * FROM students
+    -> WHERE marks = (SELECT MAX(marks) FROM students);
++----+-------+------+--------------+-------+------------+
+| id | name  | age  | course       | marks | department |
++----+-------+------+--------------+-------+------------+
+|  5 | Sneha |   21 | Data Science |   105 | CSE        |
++----+-------+------+--------------+-------+------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 2. Students scoring above average
+mysql> SELECT * FROM students
+    -> WHERE marks > (SELECT AVG(marks) FROM students);
++----+-------+------+--------------+-------+------------+
+| id | name  | age  | course       | marks | department |
++----+-------+------+--------------+-------+------------+
+|  1 | Divya |   20 | Data Science |   100 | CSE        |
+|  3 | Priya |   20 | Java         |    98 | CSE        |
+|  5 | Sneha |   21 | Data Science |   105 | CSE        |
++----+-------+------+--------------+-------+------------+
+3 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 3. Second-highest distinct marks
+mysql> SELECT MAX(marks) AS second_highest_marks
+    -> FROM students
+    -> WHERE marks < (SELECT MAX(marks) FROM students);
++----------------------+
+| second_highest_marks |
++----------------------+
+|                  100 |
++----------------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 4. Students with highest marks in their department
+mysql> SELECT s.*
+    -> FROM students s
+    -> WHERE s.marks = (
+    ->     SELECT MAX(s2.marks)
+    ->     FROM students s2
+    ->     WHERE s2.department = s.department
+    -> );
++----+-------+------+--------------+-------+------------+
+| id | name  | age  | course       | marks | department |
++----+-------+------+--------------+-------+------------+
+|  5 | Sneha |   21 | Data Science |   105 | CSE        |
++----+-------+------+--------------+-------+------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 5. Departments with average marks above overall average
+mysql> SELECT department, AVG(marks) AS average_marks
+    -> FROM students
+    -> GROUP BY department
+    -> HAVING AVG(marks) > (SELECT AVG(marks) FROM students);
+Empty set (0.00 sec)
+
+mysql>
+mysql>
+mysql> -- =========================================================
+mysql> -- TASK 28: CUSTOMER PURCHASE ANALYSIS
+mysql> -- Uses customer_order_db created in Task 23
+mysql> -- =========================================================
+mysql>
+mysql> USE customer_order_db;
+Database changed
+mysql>
+mysql> -- 1. Customers whose total purchases exceed 10000
+mysql> SELECT c.customer_id, c.customer_name,
+    ->        SUM(o.total_amount) AS total_purchases
+    -> FROM customers c
+    -> JOIN orders o ON c.customer_id = o.customer_id
+    -> GROUP BY c.customer_id, c.customer_name
+    -> HAVING SUM(o.total_amount) > 10000;
+Empty set (0.00 sec)
+
+mysql>
+mysql> -- 2. Customer who placed the highest-value order
+mysql> SELECT c.customer_name, o.*
+    -> FROM customers c
+    -> JOIN orders o ON c.customer_id = o.customer_id
+    -> WHERE o.total_amount = (SELECT MAX(total_amount) FROM orders);
++---------------+----------+-------------+------------+--------------+
+| customer_name | order_id | customer_id | order_date | total_amount |
++---------------+----------+-------------+------------+--------------+
+| Priya         |      103 |           2 | 2025-03-05 |      7500.00 |
++---------------+----------+-------------+------------+--------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 3. Customers who placed more than 3 orders
+mysql> SELECT c.customer_name, COUNT(o.order_id) AS total_orders
+    -> FROM customers c
+    -> JOIN orders o ON c.customer_id = o.customer_id
+    -> GROUP BY c.customer_id, c.customer_name
+    -> HAVING COUNT(o.order_id) > 3;
+Empty set (0.00 sec)
+
+mysql>
+mysql> -- 4. Customers whose total purchase is above average customer purchase
+mysql> SELECT totals.customer_name, totals.total_purchases
+    -> FROM (
+    ->     SELECT c.customer_id, c.customer_name,
+    ->            COALESCE(SUM(o.total_amount), 0) AS total_purchases
+    ->     FROM customers c
+    ->     LEFT JOIN orders o ON c.customer_id = o.customer_id
+    ->     GROUP BY c.customer_id, c.customer_name
+    -> ) AS totals
+    -> WHERE totals.total_purchases > (
+    ->     SELECT AVG(customer_total)
+    ->     FROM (
+    ->         SELECT COALESCE(SUM(o.total_amount), 0) AS customer_total
+    ->         FROM customers c
+    ->         LEFT JOIN orders o ON c.customer_id = o.customer_id
+    ->         GROUP BY c.customer_id
+    ->     ) AS average_totals
+    -> );
++---------------+-----------------+
+| customer_name | total_purchases |
++---------------+-----------------+
+| Ravi          |         8500.00 |
+| Priya         |         7500.00 |
+| Sneha         |         5500.00 |
++---------------+-----------------+
+3 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 5. Customers without orders
+mysql> SELECT c.*
+    -> FROM customers c
+    -> LEFT JOIN orders o ON c.customer_id = o.customer_id
+    -> WHERE o.order_id IS NULL;
++-------------+---------------+----------+
+| customer_id | customer_name | city     |
++-------------+---------------+----------+
+|           5 | Kiran         | Tirupati |
++-------------+---------------+----------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql>
+mysql> -- =========================================================
+mysql> -- TASK 29: DATABASE CONSTRAINTS AND INTEGRITY
+mysql> -- =========================================================
+mysql>
+mysql> CREATE DATABASE IF NOT EXISTS employee_constraints_db;
+Query OK, 1 row affected (0.00 sec)
+
+mysql> USE employee_constraints_db;
+Database changed
+mysql>
+mysql> CREATE TABLE IF NOT EXISTS departments (
+    ->     department_id INT PRIMARY KEY,
+    ->     department_name VARCHAR(100)
+    -> );
+Query OK, 0 rows affected (0.02 sec)
+
+mysql>
+mysql> INSERT IGNORE INTO departments VALUES
+    -> (1, 'IT'), (2, 'HR');
+Query OK, 2 rows affected (0.00 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> CREATE TABLE IF NOT EXISTS employee_details (
+    ->     employee_id INT PRIMARY KEY,
+    ->     email VARCHAR(100) UNIQUE,
+    ->     employee_name VARCHAR(100) NOT NULL,
+    ->     age INT CHECK (age >= 18),
+    ->     salary DECIMAL(10,2) DEFAULT 15000,
+    ->     department_id INT,
+    ->     FOREIGN KEY (department_id)
+    ->         REFERENCES departments(department_id)
+    ->         ON DELETE RESTRICT
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>
+mysql> -- 1. Insert valid employee records
+mysql> INSERT INTO employee_details
+    -> (employee_id, email, employee_name, age, salary, department_id)
+    -> VALUES
+    -> (1, 'amit@example.com', 'Amit', 25, 30000, 1),
+    -> (2, 'neha@example.com', 'Neha', 28, 40000, 2);
+Query OK, 2 rows affected (0.01 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> -- 2. Test duplicate email (expected to fail)
+mysql> INSERT INTO employee_details
+    -> VALUES (3, 'amit@example.com', 'Raj', 24, 25000, 1);
+ERROR 1062 (23000): Duplicate entry 'amit@example.com' for key 'employee_details.email'
+mysql>
+mysql> -- 3. Test NULL employee name (expected to fail)
+mysql> INSERT INTO employee_details
+    -> VALUES (4, 'raj@example.com', NULL, 24, 25000, 1);
+ERROR 1048 (23000): Column 'employee_name' cannot be null
+mysql>
+mysql> -- 4. Test age below 18 (expected to fail on supported MySQL versions)
+mysql> INSERT INTO employee_details
+    -> VALUES (5, 'child@example.com', 'Test', 16, 10000, 1);
+ERROR 3819 (HY000): Check constraint 'employee_details_chk_1' is violated.
+mysql>
+mysql> -- 5. Insert without salary and verify default
+mysql> INSERT INTO employee_details
+    -> (employee_id, email, employee_name, age, department_id)
+    -> VALUES (6, 'meera@example.com', 'Meera', 22, 1);
+Query OK, 1 row affected (0.01 sec)
+
+mysql>
+mysql> SELECT * FROM employee_details WHERE employee_id = 6;
++-------------+-------------------+---------------+------+----------+---------------+
+| employee_id | email             | employee_name | age  | salary   | department_id |
++-------------+-------------------+---------------+------+----------+---------------+
+|           6 | meera@example.com | Meera         |   22 | 15000.00 |             1 |
++-------------+-------------------+---------------+------+----------+---------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 6. Delete a department with assigned employees
+mysql> -- Expected to fail because of the foreign key
+mysql> DELETE FROM departments WHERE department_id = 1;
+ERROR 1451 (23000): Cannot delete or update a parent row: a foreign key constraint fails (`employee_constraints_db`.`employee_details`, CONSTRAINT `employee_details_ibfk_1` FOREIGN KEY (`department_id`) REFERENCES `departments` (`department_id`) ON DELETE RESTRICT)
+mysql>
+mysql>
+mysql> -- =========================================================
+mysql> -- TASK 30: TRAINING INSTITUTE DATABASE MINI PROJECT
+mysql> -- =========================================================
+mysql>
+mysql> CREATE DATABASE IF NOT EXISTS training_institute_db;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> USE training_institute_db;
+Database changed
+mysql>
+mysql> CREATE TABLE IF NOT EXISTS students (
+    ->     student_id INT PRIMARY KEY,
+    ->     student_name VARCHAR(100),
+    ->     email VARCHAR(100) UNIQUE,
+    ->     phone VARCHAR(15),
+    ->     department_id INT,
+    ->     admission_date DATE
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>
+mysql> CREATE TABLE IF NOT EXISTS courses (
+    ->     course_id INT PRIMARY KEY,
+    ->     course_name VARCHAR(100),
+    ->     course_fee DECIMAL(10,2),
+    ->     duration_months INT
+    -> );
+Query OK, 0 rows affected (0.04 sec)
+
+mysql>
+mysql> CREATE TABLE IF NOT EXISTS trainers (
+    ->     trainer_id INT PRIMARY KEY,
+    ->     trainer_name VARCHAR(100),
+    ->     specialization VARCHAR(100),
+    ->     salary DECIMAL(10,2)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>
+mysql> CREATE TABLE IF NOT EXISTS enrollments (
+    ->     enrollment_id INT PRIMARY KEY,
+    ->     student_id INT,
+    ->     course_id INT,
+    ->     trainer_id INT,
+    ->     enrollment_date DATE,
+    ->     amount_paid DECIMAL(10,2),
+    ->     status VARCHAR(30),
+    ->     FOREIGN KEY (student_id) REFERENCES students(student_id),
+    ->     FOREIGN KEY (course_id) REFERENCES courses(course_id),
+    ->     FOREIGN KEY (trainer_id) REFERENCES trainers(trainer_id)
+    -> );
+Query OK, 0 rows affected (0.06 sec)
+
+mysql>
+mysql> -- Insert 10 students
+mysql> INSERT IGNORE INTO students VALUES
+    -> (1, 'Amit', 'amit@institute.com', '9000000001', 1, '2025-01-01'),
+    -> (2, 'Neha', 'neha@institute.com', '9000000002', 1, '2025-01-02'),
+    -> (3, 'Ravi', 'ravi@institute.com', '9000000003', 2, '2025-01-03'),
+    -> (4, 'Priya', 'priya@institute.com', '9000000004', 1, '2025-01-04'),
+    -> (5, 'Arun', 'arun@institute.com', '9000000005', 3, '2025-01-05'),
+    -> (6, 'Sneha', 'sneha@institute.com', '9000000006', 2, '2025-01-06'),
+    -> (7, 'Kiran', 'kiran@institute.com', '9000000007', 1, '2025-01-07'),
+    -> (8, 'Anu', 'anu@institute.com', '9000000008', 3, '2025-01-08'),
+    -> (9, 'Rahul', 'rahul@institute.com', '9000000009', 2, '2025-01-09'),
+    -> (10, 'Meena', 'meena@institute.com', '9000000010', 1, '2025-01-10');
+Query OK, 10 rows affected (0.01 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> -- Insert 5 courses
+mysql> INSERT IGNORE INTO courses VALUES
+    -> (1, 'Java Full Stack', 15000, 6),
+    -> (2, 'Python Programming', 10000, 4),
+    -> (3, 'Data Science', 20000, 8),
+    -> (4, 'Web Development', 12000, 5),
+    -> (5, 'SQL Database', 8000, 3);
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> -- Insert 3 trainers
+mysql> INSERT IGNORE INTO trainers VALUES
+    -> (1, 'Mr. Kumar', 'Java Full Stack', 50000),
+    -> (2, 'Ms. Priya', 'Python and Data Science', 55000),
+    -> (3, 'Mr. Ravi', 'Web and SQL', 45000);
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> -- Insert 15 enrollments
+mysql> INSERT IGNORE INTO enrollments VALUES
+    -> (1, 1, 1, 1, '2025-02-01', 15000, 'Paid'),
+    -> (2, 2, 1, 1, '2025-02-02', 10000, 'Pending'),
+    -> (3, 3, 2, 2, '2025-02-03', 10000, 'Paid'),
+    -> (4, 4, 1, 1, '2025-02-04', 5000, 'Pending'),
+    -> (5, 5, 3, 2, '2025-02-05', 20000, 'Paid'),
+    -> (6, 6, 2, 2, '2025-02-06', 5000, 'Pending'),
+    -> (7, 7, 1, 1, '2025-02-07', 15000, 'Paid'),
+    -> (8, 8, 4, 3, '2025-02-08', 12000, 'Paid'),
+    -> (9, 9, 5, 3, '2025-02-09', 4000, 'Pending'),
+    -> (10, 10, 1, 1, '2025-02-10', 8000, 'Pending'),
+    -> (11, 1, 5, 3, '2025-02-11', 8000, 'Paid'),
+    -> (12, 2, 2, 2, '2025-02-12', 10000, 'Paid'),
+    -> (13, 3, 3, 2, '2025-02-13', 10000, 'Pending'),
+    -> (14, 4, 4, 3, '2025-02-14', 6000, 'Pending'),
+    -> (15, 5, 1, 1, '2025-02-15', 15000, 'Paid');
+Query OK, 15 rows affected (0.01 sec)
+Records: 15  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> -- 3. Students enrolled in Java Full Stack
+mysql> SELECT DISTINCT s.*
+    -> FROM students s
+    -> JOIN enrollments e ON s.student_id = e.student_id
+    -> JOIN courses c ON e.course_id = c.course_id
+    -> WHERE c.course_name = 'Java Full Stack';
++------------+--------------+---------------------+------------+---------------+----------------+
+| student_id | student_name | email               | phone      | department_id | admission_date |
++------------+--------------+---------------------+------------+---------------+----------------+
+|          1 | Amit         | amit@institute.com  | 9000000001 |             1 | 2025-01-01     |
+|          2 | Neha         | neha@institute.com  | 9000000002 |             1 | 2025-01-02     |
+|          4 | Priya        | priya@institute.com | 9000000004 |             1 | 2025-01-04     |
+|          7 | Kiran        | kiran@institute.com | 9000000007 |             1 | 2025-01-07     |
+|         10 | Meena        | meena@institute.com | 9000000010 |             1 | 2025-01-10     |
+|          5 | Arun         | arun@institute.com  | 9000000005 |             3 | 2025-01-05     |
++------------+--------------+---------------------+------------+---------------+----------------+
+6 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 4. Student names with course and trainer names
+mysql> SELECT s.student_name, c.course_name, t.trainer_name
+    -> FROM enrollments e
+    -> JOIN students s ON e.student_id = s.student_id
+    -> JOIN courses c ON e.course_id = c.course_id
+    -> JOIN trainers t ON e.trainer_id = t.trainer_id;
++--------------+--------------------+--------------+
+| student_name | course_name        | trainer_name |
++--------------+--------------------+--------------+
+| Amit         | Java Full Stack    | Mr. Kumar    |
+| Neha         | Java Full Stack    | Mr. Kumar    |
+| Priya        | Java Full Stack    | Mr. Kumar    |
+| Kiran        | Java Full Stack    | Mr. Kumar    |
+| Meena        | Java Full Stack    | Mr. Kumar    |
+| Arun         | Java Full Stack    | Mr. Kumar    |
+| Ravi         | Python Programming | Ms. Priya    |
+| Arun         | Data Science       | Ms. Priya    |
+| Sneha        | Python Programming | Ms. Priya    |
+| Neha         | Python Programming | Ms. Priya    |
+| Ravi         | Data Science       | Ms. Priya    |
+| Anu          | Web Development    | Mr. Ravi     |
+| Rahul        | SQL Database       | Mr. Ravi     |
+| Amit         | SQL Database       | Mr. Ravi     |
+| Priya        | Web Development    | Mr. Ravi     |
++--------------+--------------------+--------------+
+15 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 5. Total fees collected
+mysql> SELECT SUM(amount_paid) AS total_fees_collected
+    -> FROM enrollments;
++----------------------+
+| total_fees_collected |
++----------------------+
+|            153000.00 |
++----------------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 6. Students with pending fees
+mysql> SELECT DISTINCT s.student_id, s.student_name
+    -> FROM students s
+    -> JOIN enrollments e ON s.student_id = e.student_id
+    -> WHERE e.status IN ('Pending', 'Partial');
++------------+--------------+
+| student_id | student_name |
++------------+--------------+
+|          2 | Neha         |
+|          4 | Priya        |
+|          6 | Sneha        |
+|          9 | Rahul        |
+|         10 | Meena        |
+|          3 | Ravi         |
++------------+--------------+
+6 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 7. Number of students enrolled in each course
+mysql> SELECT c.course_name, COUNT(DISTINCT e.student_id) AS total_students
+    -> FROM courses c
+    -> LEFT JOIN enrollments e ON c.course_id = e.course_id
+    -> GROUP BY c.course_id, c.course_name;
++--------------------+----------------+
+| course_name        | total_students |
++--------------------+----------------+
+| Java Full Stack    |              6 |
+| Python Programming |              3 |
+| Data Science       |              2 |
+| Web Development    |              2 |
+| SQL Database       |              2 |
++--------------------+----------------+
+5 rows in set (0.01 sec)
+
+mysql>
+mysql> -- 8. Trainer handling the maximum number of students
+mysql> SELECT t.trainer_name, COUNT(DISTINCT e.student_id) AS total_students
+    -> FROM trainers t
+    -> JOIN enrollments e ON t.trainer_id = e.trainer_id
+    -> GROUP BY t.trainer_id, t.trainer_name
+    -> HAVING COUNT(DISTINCT e.student_id) = (
+    ->     SELECT MAX(student_count)
+    ->     FROM (
+    ->         SELECT COUNT(DISTINCT student_id) AS student_count
+    ->         FROM enrollments
+    ->         GROUP BY trainer_id
+    ->     ) AS trainer_counts
+    -> );
++--------------+----------------+
+| trainer_name | total_students |
++--------------+----------------+
+| Mr. Kumar    |              6 |
++--------------+----------------+
+1 row in set (0.01 sec)
+
+mysql>
+mysql> -- 9. Courses having more than 3 students
+mysql> SELECT c.course_name, COUNT(DISTINCT e.student_id) AS total_students
+    -> FROM courses c
+    -> JOIN enrollments e ON c.course_id = e.course_id
+    -> GROUP BY c.course_id, c.course_name
+    -> HAVING COUNT(DISTINCT e.student_id) > 3;
++-----------------+----------------+
+| course_name     | total_students |
++-----------------+----------------+
+| Java Full Stack |              6 |
++-----------------+----------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 10. Students not enrolled in any course
+mysql> SELECT s.*
+    -> FROM students s
+    -> LEFT JOIN enrollments e ON s.student_id = e.student_id
+    -> WHERE e.enrollment_id IS NULL;
+Empty set (0.00 sec)
+
+mysql>
+mysql> -- 11. Total pending fee for each student
+mysql> SELECT s.student_name,
+    ->        SUM(
+    ->            CASE
+    ->                WHEN e.status IN ('Pending', 'Partial')
+    ->                THEN GREATEST(c.course_fee - e.amount_paid, 0)
+    ->                ELSE 0
+    ->            END
+    ->        ) AS total_pending_fee
+    -> FROM students s
+    -> LEFT JOIN enrollments e ON s.student_id = e.student_id
+    -> LEFT JOIN courses c ON e.course_id = c.course_id
+    -> GROUP BY s.student_id, s.student_name;
++--------------+-------------------+
+| student_name | total_pending_fee |
++--------------+-------------------+
+| Amit         |              0.00 |
+| Neha         |           5000.00 |
+| Ravi         |          10000.00 |
+| Priya        |          16000.00 |
+| Arun         |              0.00 |
+| Sneha        |           5000.00 |
+| Kiran        |              0.00 |
+| Anu          |              0.00 |
+| Rahul        |           4000.00 |
+| Meena        |           7000.00 |
++--------------+-------------------+
+10 rows in set (0.01 sec)
+
+mysql>
+mysql> -- 12. Course generating the highest revenue
+mysql> SELECT c.course_name, SUM(e.amount_paid) AS total_revenue
+    -> FROM courses c
+    -> JOIN enrollments e ON c.course_id = e.course_id
+    -> GROUP BY c.course_id, c.course_name
+    -> HAVING SUM(e.amount_paid) = (
+    ->     SELECT MAX(course_revenue)
+    ->     FROM (
+    ->         SELECT SUM(amount_paid) AS course_revenue
+    ->         FROM enrollments
+    ->         GROUP BY course_id
+    ->     ) AS course_totals
+    -> );
++-----------------+---------------+
+| course_name     | total_revenue |
++-----------------+---------------+
+| Java Full Stack |      68000.00 |
++-----------------+---------------+
+1 row in set (0.00 sec)
+
