@@ -1,0 +1,339 @@
+Microsoft Windows [Version 10.0.26200.9974]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\DELL>cd /d "C:\Program Files\MySQL\MySQL Server 8.0\bin"
+
+C:\Program Files\MySQL\MySQL Server 8.0\bin>mysql -u root -p
+Enter password: ********
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 8
+Server version: 8.0.46 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show databases;
++----------------------+
+| Database             |
++----------------------+
+| attendance_db        |
+| bank_db              |
+| bank_management      |
+| college              |
+| college_db           |
+| college_management   |
+| company              |
+| company_db           |
+| company_management   |
+| companydb            |
+| course_enrollment    |
+| electricity_db       |
+| employee_db          |
+| employee_management  |
+| food_ordering        |
+| hospital_db          |
+| hospital_management  |
+| hospitalcare_db      |
+| hotel_management     |
+| information_schema   |
+| inventory_db         |
+| library_db           |
+| library_management   |
+| login_db             |
+| mysql                |
+| online_order_db      |
+| performance_schema   |
+| pharmacy_supplier_db |
+| product_db           |
+| product_inventory    |
+| retail_store         |
+| shopnest_db          |
+| shopping_management  |
+| std                  |
+| store_db             |
+| stud_db              |
+| student_academic_db  |
+| student_db           |
+| student_management   |
+| studentdb            |
+| sys                  |
+| vehicle_rental       |
+| vehicle_service      |
++----------------------+
+43 rows in set (0.27 sec)
+
+mysql> CREATE DATABASE IF NOT EXISTS student_db;
+Query OK, 1 row affected, 1 warning (0.11 sec)
+
+mysql> USE student_db;
+Database changed
+mysql>
+mysql> CREATE TABLE IF NOT EXISTS students (
+    ->     student_id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     student_name VARCHAR(100),
+    ->     email VARCHAR(100) UNIQUE,
+    ->     department VARCHAR(50),
+    ->     age INT,
+    ->     marks DECIMAL(5,2)
+    -> );
+Query OK, 0 rows affected, 1 warning (0.07 sec)
+
+mysql>
+mysql> INSERT IGNORE INTO students (student_name, email, department, age, marks) VALUES
+    -> ('Divya', 'divya101@example.com', 'CSE', 20, 91.50),
+    -> ('Ravi', 'ravi102@example.com', 'ECE', 21, 85.00),
+    -> ('Priya', 'priya103@example.com', 'CSE', 20, 88.50),
+    -> ('Arun', 'arun104@example.com', 'EEE', 22, 79.00),
+    -> ('Sneha', 'sneha105@example.com', 'IT', 20, 93.00),
+    -> ('Kiran', 'kiran106@example.com', 'CSE', 21, 81.50),
+    -> ('Anu', 'anu107@example.com', 'ECE', 19, 87.00),
+    -> ('Rahul', 'rahul108@example.com', 'IT', 22, 76.50),
+    -> ('Meena', 'meena109@example.com', 'EEE', 21, 89.00),
+    -> ('Vijay', 'vijay110@example.com', 'CSE', 20, 84.50);
+ERROR 1054 (42S22): Unknown column 'student_name' in 'field list'
+mysql>
+mysql> SELECT * FROM students;
++----+-------+------+------------------+-------+
+| id | name  | age  | course           | marks |
++----+-------+------+------------------+-------+
+|  1 | Divya |   20 | Data Science     |    90 |
+|  2 | Rahul |   21 | Computer Science |    85 |
+|  3 | Priya |   20 | Java             |    88 |
+|  4 | Arun  |   22 | Python           |    78 |
+|  5 | Sneha |   21 | Data Science     |    95 |
++----+-------+------+------------------+-------+
+5 rows in set (0.01 sec)
+
+
+
+
+
+mysql> CREATE DATABASE IF NOT EXISTS company_db;
+Query OK, 1 row affected, 1 warning (0.01 sec)
+
+mysql> USE company_db;
+Database changed
+mysql>
+mysql> DROP TABLE IF EXISTS employees;
+Query OK, 0 rows affected (0.05 sec)
+
+mysql>
+mysql> CREATE TABLE employees (
+    ->     employee_id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     employee_name VARCHAR(100),
+    ->     designation VARCHAR(50),
+    ->     department VARCHAR(50),
+    ->     salary DECIMAL(10,2),
+    ->     joining_date DATE
+    -> );
+Query OK, 0 rows affected (0.02 sec)
+
+mysql>
+mysql> INSERT INTO employees
+    -> (employee_name, designation, department, salary, joining_date)
+    -> VALUES
+    -> ('Amit', 'Manager', 'HR', 65000.00, '2022-01-15'),
+    -> ('Neha', 'Developer', 'IT', 45000.00, '2023-03-10'),
+    -> ('Raj', 'Analyst', 'Finance', 50000.00, '2021-06-20'),
+    -> ('Priya', 'Tester', 'IT', 38000.00, '2023-07-01'),
+    -> ('Kumar', 'Designer', 'Marketing', 42000.00, '2022-09-12'),
+    -> ('Anjali', 'Accountant', 'Finance', 40000.00, '2020-11-05'),
+    -> ('Rahul', 'Developer', 'IT', 48000.00, '2024-02-18'),
+    -> ('Sneha', 'HR Executive', 'HR', 35000.00, '2023-05-22'),
+    -> ('Vikram', 'Team Lead', 'IT', 70000.00, '2019-08-14'),
+    -> ('Meera', 'Sales Executive', 'Sales', 36000.00, '2022-12-01');
+Query OK, 10 rows affected (0.01 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> SELECT * FROM employees;
++-------------+---------------+-----------------+------------+----------+--------------+
+| employee_id | employee_name | designation     | department | salary   | joining_date |
++-------------+---------------+-----------------+------------+----------+--------------+
+|           1 | Amit          | Manager         | HR         | 65000.00 | 2022-01-15   |
+|           2 | Neha          | Developer       | IT         | 45000.00 | 2023-03-10   |
+|           3 | Raj           | Analyst         | Finance    | 50000.00 | 2021-06-20   |
+|           4 | Priya         | Tester          | IT         | 38000.00 | 2023-07-01   |
+|           5 | Kumar         | Designer        | Marketing  | 42000.00 | 2022-09-12   |
+|           6 | Anjali        | Accountant      | Finance    | 40000.00 | 2020-11-05   |
+|           7 | Rahul         | Developer       | IT         | 48000.00 | 2024-02-18   |
+|           8 | Sneha         | HR Executive    | HR         | 35000.00 | 2023-05-22   |
+|           9 | Vikram        | Team Lead       | IT         | 70000.00 | 2019-08-14   |
+|          10 | Meera         | Sales Executive | Sales      | 36000.00 | 2022-12-01   |
++-------------+---------------+-----------------+------------+----------+--------------+
+10 rows in set (0.01 sec)
+
+mysql>
+
+
+
+
+
+
+
+
+
+
+
+
+mysql> CREATE DATABASE IF NOT EXISTS inventory_db;
+Query OK, 1 row affected, 1 warning (0.01 sec)
+
+mysql> USE inventory_db;
+Database changed
+mysql>
+mysql> DROP TABLE IF EXISTS products;
+Query OK, 0 rows affected (0.02 sec)
+
+mysql>
+mysql> CREATE TABLE products (
+    ->     product_id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     product_name VARCHAR(100),
+    ->     category VARCHAR(50),
+    ->     price DECIMAL(10,2),
+    ->     quantity INT,
+    ->     supplier VARCHAR(100)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>
+mysql> INSERT INTO products
+    -> (product_name, category, price, quantity, supplier)
+    -> VALUES
+    -> ('Laptop', 'Electronics', 55000.00, 10, 'Dell Suppliers'),
+    -> ('Mouse', 'Accessories', 500.00, 50, 'Tech World'),
+    -> ('Keyboard', 'Accessories', 1200.00, 30, 'Tech World'),
+    -> ('Monitor', 'Electronics', 12000.00, 15, 'Screen House'),
+    -> ('Printer', 'Electronics', 8500.00, 8, 'Print Solutions'),
+    -> ('Notebook', 'Stationery', 60.00, 100, 'Paper Mart'),
+    -> ('Pen', 'Stationery', 15.00, 200, 'Paper Mart'),
+    -> ('Headphones', 'Accessories', 1800.00, 25, 'Sound Store'),
+    -> ('Webcam', 'Electronics', 2500.00, 12, 'Digital Hub'),
+    -> ('USB Drive', 'Storage', 700.00, 40, 'Memory World');
+Query OK, 10 rows affected (0.01 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> SELECT * FROM products;
++------------+--------------+-------------+----------+----------+-----------------+
+| product_id | product_name | category    | price    | quantity | supplier        |
++------------+--------------+-------------+----------+----------+-----------------+
+|          1 | Laptop       | Electronics | 55000.00 |       10 | Dell Suppliers  |
+|          2 | Mouse        | Accessories |   500.00 |       50 | Tech World      |
+|          3 | Keyboard     | Accessories |  1200.00 |       30 | Tech World      |
+|          4 | Monitor      | Electronics | 12000.00 |       15 | Screen House    |
+|          5 | Printer      | Electronics |  8500.00 |        8 | Print Solutions |
+|          6 | Notebook     | Stationery  |    60.00 |      100 | Paper Mart      |
+|          7 | Pen          | Stationery  |    15.00 |      200 | Paper Mart      |
+|          8 | Headphones   | Accessories |  1800.00 |       25 | Sound Store     |
+|          9 | Webcam       | Electronics |  2500.00 |       12 | Digital Hub     |
+|         10 | USB Drive    | Storage     |   700.00 |       40 | Memory World    |
++------------+--------------+-------------+----------+----------+-----------------+
+10 rows in set (0.00 sec)
+
+mysql>
+mysql> SELECT product_name, price FROM products;
++--------------+----------+
+| product_name | price    |
++--------------+----------+
+| Laptop       | 55000.00 |
+| Mouse        |   500.00 |
+| Keyboard     |  1200.00 |
+| Monitor      | 12000.00 |
+| Printer      |  8500.00 |
+| Notebook     |    60.00 |
+| Pen          |    15.00 |
+| Headphones   |  1800.00 |
+| Webcam       |  2500.00 |
+| USB Drive    |   700.00 |
++--------------+----------+
+10 rows in set (0.00 sec)
+
+mysql>
+
+
+
+
+
+
+
+mysql> CREATE DATABASE IF NOT EXISTS hospital_db;
+Query OK, 1 row affected, 1 warning (0.01 sec)
+
+mysql> USE hospital_db;
+Database changed
+mysql>
+mysql> DROP TABLE IF EXISTS patients;
+Query OK, 0 rows affected (0.02 sec)
+
+mysql>
+mysql> CREATE TABLE patients (
+    ->     patient_id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     patient_name VARCHAR(100),
+    ->     age INT,
+    ->     gender VARCHAR(20),
+    ->     disease VARCHAR(100),
+    ->     doctor_name VARCHAR(100),
+    ->     admission_date DATE
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>
+mysql> INSERT INTO patients
+    -> (patient_name, age, gender, disease, doctor_name, admission_date)
+    -> VALUES
+    -> ('Ramesh', 45, 'Male', 'Fever', 'Dr. Kumar', '2026-01-05'),
+    -> ('Sita', 32, 'Female', 'Diabetes', 'Dr. Priya', '2026-01-08'),
+    -> ('Arjun', 28, 'Male', 'Asthma', 'Dr. Ravi', '2026-01-10'),
+    -> ('Lakshmi', 55, 'Female', 'Hypertension', 'Dr. Meena', '2026-01-12'),
+    -> ('Mohan', 40, 'Male', 'Migraine', 'Dr. Kumar', '2026-01-15'),
+    -> ('Anu', 25, 'Female', 'Anemia', 'Dr. Priya', '2026-01-18'),
+    -> ('Kiran', 60, 'Male', 'Arthritis', 'Dr. Ravi', '2026-01-20'),
+    -> ('Divya', 30, 'Female', 'Flu', 'Dr. Meena', '2026-01-22'),
+    -> ('Vijay', 50, 'Male', 'Gastritis', 'Dr. Kumar', '2026-01-25'),
+    -> ('Sneha', 35, 'Female', 'Allergy', 'Dr. Priya', '2026-01-28');
+Query OK, 10 rows affected (0.01 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> SELECT * FROM patients;
++------------+--------------+------+--------+--------------+-------------+----------------+
+| patient_id | patient_name | age  | gender | disease      | doctor_name | admission_date |
++------------+--------------+------+--------+--------------+-------------+----------------+
+|          1 | Ramesh       |   45 | Male   | Fever        | Dr. Kumar   | 2026-01-05     |
+|          2 | Sita         |   32 | Female | Diabetes     | Dr. Priya   | 2026-01-08     |
+|          3 | Arjun        |   28 | Male   | Asthma       | Dr. Ravi    | 2026-01-10     |
+|          4 | Lakshmi      |   55 | Female | Hypertension | Dr. Meena   | 2026-01-12     |
+|          5 | Mohan        |   40 | Male   | Migraine     | Dr. Kumar   | 2026-01-15     |
+|          6 | Anu          |   25 | Female | Anemia       | Dr. Priya   | 2026-01-18     |
+|          7 | Kiran        |   60 | Male   | Arthritis    | Dr. Ravi    | 2026-01-20     |
+|          8 | Divya        |   30 | Female | Flu          | Dr. Meena   | 2026-01-22     |
+|          9 | Vijay        |   50 | Male   | Gastritis    | Dr. Kumar   | 2026-01-25     |
+|         10 | Sneha        |   35 | Female | Allergy      | Dr. Priya   | 2026-01-28     |
++------------+--------------+------+--------+--------------+-------------+----------------+
+10 rows in set (0.00 sec)
+
+mysql>
+mysql> SELECT patient_name, disease FROM patients;
++--------------+--------------+
+| patient_name | disease      |
++--------------+--------------+
+| Ramesh       | Fever        |
+| Sita         | Diabetes     |
+| Arjun        | Asthma       |
+| Lakshmi      | Hypertension |
+| Mohan        | Migraine     |
+| Anu          | Anemia       |
+| Kiran        | Arthritis    |
+| Divya        | Flu          |
+| Vijay        | Gastritis    |
+| Sneha        | Allergy      |
++--------------+--------------+
+10 rows in set (0.00 sec)
+
+mysql>
